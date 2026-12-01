@@ -513,11 +513,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 93.6,
+        percentage: 93.8,
       },
       {
         name: 'Python',
-        percentage: 6.4,
+        percentage: 6.2,
       },
     ],
     category: 'minecraft-dev-tools',
@@ -534,17 +534,17 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Shell',
-        percentage: 53.4,
+        percentage: 53,
       },
       {
         name: 'Java',
-        percentage: 46.6,
+        percentage: 47,
       },
     ],
     category: 'templates-starters',
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
-    versions: ['26.2'],
+    versions: ['26.3'],
   },
   {
     name: 'RevengeVencordPluginTemplate',
