@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import { projectCategories, type Project, type ProjectType } from '../data/projects';
+import { headingLevels, type HeadingLevel } from '../lib/headingLevels';
 import { resolveProjectIcon } from '../lib/projectIcon';
 import { projectMeta, titleSegments } from '../lib/projectMeta';
 
-const headingLevels = { list: 3, nestedList: 4 } as const;
-type HeadingLevel = (typeof headingLevels)[keyof typeof headingLevels];
 const ICON_DENSITY_1X = 1;
 const ICON_DENSITY_2X = 2;
 const FIRST_SEGMENT = 0;

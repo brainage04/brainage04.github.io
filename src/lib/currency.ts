@@ -1,6 +1,5 @@
 export const baseCurrency = 'USD';
 
-/** The rate of the base currency itself. */
 export const UNCONVERTED_RATE = 1;
 const NO_RATE = 0;
 const SMALL_PRICE_LIMIT = 250;
@@ -10,8 +9,8 @@ const MEDIUM_PRICE_STEP = 50;
 const LARGE_PRICE_STEP = 100;
 const FIRST_MONTH_NUMBER = 1;
 const TEENS_CYCLE = 100;
-const FIRST_TEEN = 11;
-const LAST_TEEN = 13;
+const FIRST_ORDINAL_EXCEPTION = 11;
+const LAST_ORDINAL_EXCEPTION = 13;
 const LAST_DIGIT_CYCLE = 10;
 const ordinalSuffixes = { 1: 'st', 2: 'nd', 3: 'rd' } as const;
 
@@ -97,7 +96,7 @@ export function formatRateDate(isoDate: string): string {
   if (!match || !month) return isoDate;
   const day = Number(dayNumber);
   const suffix =
-    day % TEENS_CYCLE >= FIRST_TEEN && day % TEENS_CYCLE <= LAST_TEEN
+    day % TEENS_CYCLE >= FIRST_ORDINAL_EXCEPTION && day % TEENS_CYCLE <= LAST_ORDINAL_EXCEPTION
       ? 'th'
       : (ordinalSuffixes[(day % LAST_DIGIT_CYCLE) as keyof typeof ordinalSuffixes] ?? 'th');
   return `${day}${suffix} ${month} ${year}`;

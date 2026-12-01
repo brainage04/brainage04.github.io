@@ -6,6 +6,7 @@ import { commissionExtras, commissionExtrasNote, commissionPortfolio, commission
 import { projects, projectSizes } from '../data/projects';
 import { socials } from '../data/socials';
 import { baseCurrency, conversionNote, currencies, formatPrice } from '../lib/currency';
+import { headingLevels } from '../lib/headingLevels';
 
 const FIRST_RATE_INDEX = 0;
 
@@ -118,7 +119,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
         portfolioSections.map((section) => (
           <section class="portfolio-section" id={section.id} aria-labelledby={`${section.id}-title`}>
             <h3 id={`${section.id}-title`}>{section.title}</h3>
-            <ProjectList projects={section.items} headingLevel={4} showLanguages={false} />
+            <ProjectList projects={section.items} headingLevel={headingLevels.nestedList} showLanguages={false} />
           </section>
         ))
       }
