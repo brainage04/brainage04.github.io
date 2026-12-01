@@ -20,6 +20,9 @@ import {
   sortProjects,
 } from './project-helpers.mjs';
 
+const FIRST_FEATURED_RANK = 1;
+const JSON_INDENT = 2;
+
 const outputPath = fileURLToPath(new URL('../src/data/projects.generated.ts', import.meta.url));
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
 const headers = {
@@ -119,7 +122,7 @@ async function buildProjects() {
 
   const projects = collectRepositoryEntries(listPages, excludedRepositories);
 
-  const featured = Object.fromEntries(featuredOrder.map((name, index) => [name, index + 1]));
+  const featured = Object.fromEntries(featuredOrder.map((name, index) => [name, index + FIRST_FEATURED_RANK]));
   const generated = [];
 
   for (const entry of projects) {
@@ -175,7 +178,7 @@ async function buildProjects() {
 const projects = await buildProjects();
 const prettierOptions = (await prettier.resolveConfig(outputPath)) ?? {};
 const source = await prettier.format(
-  `import type { Project } from './projects';\n\nexport const generatedProjects: Project[] = ${JSON.stringify(projects, null, 2)};\n`,
+  `import type { Project } from './projects';\n\nexport const generatedProjects: Project[] = ${JSON.stringify(projects, null, JSON_INDENT)};\n`,
   { ...prettierOptions, filepath: outputPath, parser: 'typescript' },
 );
 await writeFile(outputPath, source);

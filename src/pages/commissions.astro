@@ -7,6 +7,8 @@ import { projects, projectSizes } from '../data/projects';
 import { socials } from '../data/socials';
 import { baseCurrency, conversionNote, currencies, formatPrice } from '../lib/currency';
 
+const FIRST_RATE_INDEX = 0;
+
 const discordHref = socials.find((social) => social.name === 'Discord')?.href;
 if (!discordHref) throw new Error('The Discord social link is missing from src/data/socials.ts');
 
@@ -68,7 +70,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
       <div class="rate-grid">
         {
           commissionRates.map((rate, index) => (
-            <article class:list={{ 'rate-wide': index === 0 }}>
+            <article class:list={{ 'rate-wide': index === FIRST_RATE_INDEX }}>
               <div class="rate-head">
                 <h3>{rate.name}</h3>
                 <p class="price" data-usd={rate.usd} data-kind={rate.kind}>
@@ -133,10 +135,14 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
     parseRates,
     ratesUrl,
     resolveCurrency,
+    UNCONVERTED_RATE,
     type CurrencyCode,
     type ExchangeRates,
     type PriceKind,
   } from '../lib/currency';
+
+  const IDLE_TIMEOUT_MS = 2000;
+  const IDLE_FALLBACK_DELAY_MS = 200;
 
   // Currency
   const storageKey = 'commission-currency';
@@ -145,7 +151,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
   const prices = document.querySelectorAll<HTMLElement>('[data-usd]');
   let ratesRequest: Promise<ExchangeRates> | undefined;
 
-  function render(currency: CurrencyCode, rate = 1) {
+  function render(currency: CurrencyCode, rate = UNCONVERTED_RATE) {
     for (const price of prices) {
       price.textContent = formatPrice(Number(price.dataset.usd), price.dataset.kind as PriceKind, currency, rate);
     }
@@ -199,7 +205,9 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
         if (picker.value === stored) void showCurrency(stored);
       };
       const whenIdle = () =>
-        'requestIdleCallback' in window ? requestIdleCallback(convert, { timeout: 2000 }) : setTimeout(convert, 200);
+        'requestIdleCallback' in window
+          ? requestIdleCallback(convert, { timeout: IDLE_TIMEOUT_MS })
+          : setTimeout(convert, IDLE_FALLBACK_DELAY_MS);
       if (document.readyState === 'complete') whenIdle();
       else window.addEventListener('load', whenIdle, { once: true });
     }

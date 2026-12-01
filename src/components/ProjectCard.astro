@@ -4,18 +4,25 @@ import { projectCategories, type Project, type ProjectType } from '../data/proje
 import { resolveProjectIcon } from '../lib/projectIcon';
 import { projectMeta, titleSegments } from '../lib/projectMeta';
 
+const headingLevels = { list: 3, nestedList: 4 } as const;
+type HeadingLevel = (typeof headingLevels)[keyof typeof headingLevels];
+const ICON_DENSITY_1X = 1;
+const ICON_DENSITY_2X = 2;
+const FIRST_SEGMENT = 0;
+
 export interface Props {
   /** Portfolio items carry their type; other projects take it from their category. */
   project: Project & { type?: ProjectType };
   /** The title's heading level, one below the heading of the list the card is in. */
-  headingLevel?: 3 | 4;
+  headingLevel?: HeadingLevel;
   /** The language percentages, shown in the catalogue but not to commission clients. */
   showLanguages?: boolean;
 }
 
 /** The icon size in CSS pixels; images are generated at 1x and 2x of it. */
 const iconSize = 192;
-const { project, headingLevel = 3, showLanguages = true } = Astro.props;
+const iconDensities = [ICON_DENSITY_1X, ICON_DENSITY_2X];
+const { project, headingLevel = headingLevels.list, showLanguages = true } = Astro.props;
 const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
 const meta = projectMeta(project);
@@ -29,7 +36,7 @@ const icon = await resolveProjectIcon(project);
 function iconImage(resolved: NonNullable<typeof icon>) {
   if (project.iconPixelated) return resolved;
   const { width, height } = 'width' in resolved ? resolved : resolved.src;
-  return { ...resolved, width: iconSize, height: Math.round((iconSize * height) / width), densities: [1, 2] };
+  return { ...resolved, width: iconSize, height: Math.round((iconSize * height) / width), densities: iconDensities };
 }
 ---
 
@@ -47,9 +54,11 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     <Heading class="project-title">
       {
         project.url ? (
-          <a href={project.url}>{segments.map((segment, index) => (index > 0 ? [<wbr />, segment] : segment))}</a>
+          <a href={project.url}>
+            {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
+          </a>
         ) : (
-          segments.map((segment, index) => (index > 0 ? [<wbr />, segment] : segment))
+          segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))
         )
       }
     </Heading>

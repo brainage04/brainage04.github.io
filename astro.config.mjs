@@ -6,6 +6,8 @@ import { satteri } from '@astrojs/markdown-satteri';
 import astroShell from '@brainage04/astro-shell';
 import { siteConfig } from './src/site.config.ts';
 
+const HTTP_MOVED_PERMANENTLY = 301;
+
 /**
  * Dev only: serve `public/<dir>/index.html` at `/<dir>/` (and redirect `/<dir>` there), as GitHub Pages and
  * `astro preview` do. The Astro dev server only serves public files by their exact path.
@@ -30,7 +32,7 @@ const publicDirectoryIndex = {
         request.url = `${url.pathname}index.html${url.search}`;
         return next();
       }
-      response.writeHead(301, { Location: `${url.pathname}/${url.search}` }).end();
+      response.writeHead(HTTP_MOVED_PERMANENTLY, { Location: `${url.pathname}/${url.search}` }).end();
     });
   },
 };

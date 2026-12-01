@@ -1,3 +1,16 @@
+import { Buffer } from 'node:buffer';
+
+const NEXT_PAGE_HREF_GROUP = 1;
+const SINGLE_SIDE_COUNT = 1;
+const MISSING_VERSION_PART = 0;
+const VERSIONS_EQUAL = 0;
+const PNG_SIGNATURE_HEX = '89504e470d0a1a0a';
+const PNG_MIN_HEADER_BYTES = 24;
+const PNG_WIDTH_OFFSET = 16;
+const NO_BYTES = 0;
+const TENTHS_OF_PERCENT_PER_WHOLE = 1000;
+const TENTHS_PER_PERCENT = 10;
+
 // Each list entry is `<h2 class="h3"><a href="/owner/name">`; star counts, languages, and page chrome link elsewhere.
 const listEntryPattern = /<h2 class="h3">\s*<a href="\/([^/"?#]+)\/([^/"?#]+)"/g;
 
@@ -14,7 +27,9 @@ export function repositoryLinks(html) {
 // List pages hold 30 repositories; later pages are linked by `<a class="next_page" href="…?page=N">`.
 // The last page renders a disabled `<span class="next_page">` instead.
 export function nextPagePath(html) {
-  return html.match(/<a\b[^>]*\bclass="next_page"[^>]*\bhref="([^"]+)"/)?.[1]?.replaceAll('&amp;', '&');
+  return html
+    .match(/<a\b[^>]*\bclass="next_page"[^>]*\bhref="([^"]+)"/)
+    ?.[NEXT_PAGE_HREF_GROUP]?.replaceAll('&amp;', '&');
 }
 
 export function collectRepositoryEntries(listPages, excludedRepositories) {
@@ -92,8 +107,9 @@ export function metadataSide(path, text) {
   }
   if (/^\s*displayTest\s*=\s*"IGNORE_SERVER_VERSION"/mu.test(text)) return 'server';
   const sides = [...text.matchAll(/^\s*side\s*=\s*"(\w+)"/gmu)].map(([, side]) => tomlSides[side.toUpperCase()]);
-  if (sides.length === 0 || sides.includes(undefined)) return undefined;
-  if (sides.every((side) => side === sides[0])) return sides[0];
+  if (!sides.length || sides.includes(undefined)) return undefined;
+  const [firstSide] = sides;
+  if (sides.every((side) => side === firstSide)) return firstSide;
   return sides.includes('both') ? 'both' : undefined;
 }
 
@@ -106,7 +122,10 @@ export function metadataSide(path, text) {
 export function detectModSide(files) {
   const sides = new Set(files.map(({ path, text }) => metadataSide(path, text)).filter(Boolean));
   const specific = [...sides].filter((side) => side !== 'both');
-  if (specific.length > 0) return specific.length === 1 ? specific[0] : undefined;
+  if (specific.length) {
+    const [onlySide] = specific;
+    return specific.length === SINGLE_SIDE_COUNT ? onlySide : undefined;
+  }
   return sides.has('both') ? 'both' : undefined;
 }
 
@@ -129,11 +148,11 @@ const versionPatterns = [
 export function compareMinecraftVersions(left, right) {
   const a = left.split('.').map(Number);
   const b = right.split('.').map(Number);
-  for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
-    const difference = (a[index] ?? 0) - (b[index] ?? 0);
+  for (let index = 0; index < Math.max(a.length, b.length); index++) {
+    const difference = (a[index] ?? MISSING_VERSION_PART) - (b[index] ?? MISSING_VERSION_PART);
     if (difference) return difference;
   }
-  return 0;
+  return VERSIONS_EQUAL;
 }
 
 /** Every Minecraft version the build files (`{ path, text }`) target, oldest first, without duplicates. */
@@ -144,12 +163,13 @@ export function detectMinecraftVersions(files) {
   return [...versions].sort(compareMinecraftVersions);
 }
 
-const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const pngSignature = Buffer.from(PNG_SIGNATURE_HEX, 'hex');
 
 /** Width from the PNG IHDR chunk, or undefined when the bytes are not a PNG. */
 export function pngWidth(bytes) {
-  if (bytes.length < 24 || pngSignature.some((byte, index) => bytes[index] !== byte)) return undefined;
-  return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(16);
+  if (bytes.length < PNG_MIN_HEADER_BYTES || pngSignature.some((byte, index) => bytes[index] !== byte))
+    return undefined;
+  return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(PNG_WIDTH_OFFSET);
 }
 
 // Icons at or below this width are pixel art and must be scaled without smoothing.
@@ -157,14 +177,14 @@ export const pixelArtMaxWidth = 64;
 
 export function languageBreakdown(languageBytes, fallbackLanguage) {
   const entries = Object.entries(languageBytes ?? {}).sort(([, left], [, right]) => right - left);
-  if (entries.length === 0 && fallbackLanguage) return [{ name: fallbackLanguage, percentage: 100 }];
+  if (!entries.length && fallbackLanguage) return [{ name: fallbackLanguage, percentage: 100 }];
 
-  const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
+  const total = entries.reduce((sum, [, bytes]) => sum + bytes, NO_BYTES);
   if (!total) return [];
 
   return entries.map(([name, bytes]) => ({
     name,
-    percentage: Math.round((bytes / total) * 1000) / 10,
+    percentage: Math.round((bytes / total) * TENTHS_OF_PERCENT_PER_WHOLE) / TENTHS_PER_PERCENT,
   }));
 }
 
@@ -195,9 +215,9 @@ export function projectFromRepository({
     ...(icon ? { icon: icon.url, ...(icon.pixelated ? { iconPixelated: true } : {}) } : {}),
     languages: languageBreakdown(languages, repository.language),
     category: categoryOverrides[name] ?? entry.category,
-    ...(loaders.length > 0 ? { loaders } : {}),
+    ...(loaders.length ? { loaders } : {}),
     ...(side ? { side } : {}),
-    ...(versions.length > 0 ? { versions } : {}),
+    ...(versions.length ? { versions } : {}),
     ...(Object.hasOwn(featured, name) ? { featured: featured[name] } : {}),
   };
 }

@@ -14,6 +14,10 @@ interface PostLink {
   href: string;
 }
 
+const TOC_MIN_DEPTH = 2;
+const TOC_MAX_DEPTH = 3;
+const MIN_TOC_HEADINGS = 4;
+
 export interface Props {
   title: string;
   pubDate: Date;
@@ -26,7 +30,7 @@ export interface Props {
 
 const { title, pubDate, topic, readingMinutes, headings = [], previous, next } = Astro.props;
 const date = formatBlogDate(pubDate);
-const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH || heading.depth === TOC_MAX_DEPTH);
 ---
 
 <SiteLayout title={title} ogType="article">
@@ -43,7 +47,7 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.
       </header>
 
       {
-        tocHeadings.length >= 4 && (
+        tocHeadings.length >= MIN_TOC_HEADINGS && (
           <details class="post-toc">
             <summary>On this page</summary>
             <ol>

@@ -16,6 +16,8 @@ interface Props {
 }
 
 export async function getStaticPaths() {
+  // getStaticPaths runs outside the page's module scope, so this constant cannot live at the top of the file.
+  const POST_STEP = 1;
   const posts = (await getCollection('blog')).sort(newestPostFirst);
 
   return posts.map((post, index) => {
@@ -24,8 +26,8 @@ export async function getStaticPaths() {
       throw new Error(`Invalid blog slug: ${post.data.slug}`);
     }
 
-    const previousPost = posts[index + 1];
-    const nextPost = posts[index - 1];
+    const previousPost = posts[index + POST_STEP];
+    const nextPost = posts[index - POST_STEP];
 
     return {
       params: match.groups,

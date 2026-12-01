@@ -1,5 +1,20 @@
 export const baseCurrency = 'USD';
 
+/** The rate of the base currency itself. */
+export const UNCONVERTED_RATE = 1;
+const NO_RATE = 0;
+const SMALL_PRICE_LIMIT = 250;
+const MEDIUM_PRICE_LIMIT = 2500;
+const SMALL_PRICE_STEP = 10;
+const MEDIUM_PRICE_STEP = 50;
+const LARGE_PRICE_STEP = 100;
+const FIRST_MONTH_NUMBER = 1;
+const TEENS_CYCLE = 100;
+const FIRST_TEEN = 11;
+const LAST_TEEN = 13;
+const LAST_DIGIT_CYCLE = 10;
+const ordinalSuffixes = { 1: 'st', 2: 'nd', 3: 'rd' } as const;
+
 /** Currencies offered on the commissions page, with the prefix used for prices. */
 export const currencies = {
   USD: { label: 'USD', prefix: 'US$' },
@@ -20,11 +35,17 @@ export type PriceKind = 'from' | 'hourly';
 
 export function roundPrice(amount: number, kind: PriceKind) {
   if (kind === 'hourly') return Math.round(amount);
-  const step = amount < 250 ? 10 : amount < 2500 ? 50 : 100;
+  const step =
+    amount < SMALL_PRICE_LIMIT ? SMALL_PRICE_STEP : amount < MEDIUM_PRICE_LIMIT ? MEDIUM_PRICE_STEP : LARGE_PRICE_STEP;
   return Math.max(step, Math.round(amount / step) * step);
 }
 
-export function formatPrice(usd: number, kind: PriceKind, currency: CurrencyCode = baseCurrency, rate = 1) {
+export function formatPrice(
+  usd: number,
+  kind: PriceKind,
+  currency: CurrencyCode = baseCurrency,
+  rate = UNCONVERTED_RATE,
+) {
   const converted = currency === baseCurrency ? usd : roundPrice(usd * rate, kind);
   const amount = `${currencies[currency].prefix}${converted.toLocaleString('en')}`;
   const approximate = currency === baseCurrency ? '' : '≈';
@@ -47,7 +68,8 @@ export function parseRates(body: unknown): ExchangeRates {
 
   const parsed: ExchangeRates['rates'] = {};
   for (const [code, rate] of Object.entries(rates)) {
-    if (isCurrencyCode(code) && typeof rate === 'number' && Number.isFinite(rate) && rate > 0) parsed[code] = rate;
+    if (isCurrencyCode(code) && typeof rate === 'number' && Number.isFinite(rate) && rate > NO_RATE)
+      parsed[code] = rate;
   }
   return { date, rates: parsed };
 }
@@ -70,12 +92,15 @@ const months = [
 /** An ECB rate date (`2026-10-14`) as `14th October 2026`. */
 export function formatRateDate(isoDate: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(isoDate);
-  const month = match ? months[Number(match[2]) - 1] : undefined;
+  const [, year, monthNumber, dayNumber] = match ?? [];
+  const month = match ? months[Number(monthNumber) - FIRST_MONTH_NUMBER] : undefined;
   if (!match || !month) return isoDate;
-  const day = Number(match[3]);
+  const day = Number(dayNumber);
   const suffix =
-    day % 100 >= 11 && day % 100 <= 13 ? 'th' : (({ 1: 'st', 2: 'nd', 3: 'rd' } as const)[day % 10] ?? 'th');
-  return `${day}${suffix} ${month} ${match[1]}`;
+    day % TEENS_CYCLE >= FIRST_TEEN && day % TEENS_CYCLE <= LAST_TEEN
+      ? 'th'
+      : (ordinalSuffixes[(day % LAST_DIGIT_CYCLE) as keyof typeof ordinalSuffixes] ?? 'th');
+  return `${day}${suffix} ${month} ${year}`;
 }
 
 /** The note under the rates once prices are converted. */

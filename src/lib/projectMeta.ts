@@ -21,14 +21,16 @@ const sideLabels: Record<ModSide, string> = {
   both: 'server-and-client',
 };
 
+const LAST_ITEM = -1;
+
 /**
  * The muted detail line on a project card, e.g. `1.21.1–26.2 | fabric, neoforge | server-side` (shown in capitals):
  * the Minecraft version, or the oldest and newest of several, then the loaders and the side. Unknown parts are left
  * out, and datapacks never list loaders.
  */
 export function formatProjectMeta({ versions = [], type, loaders = [], side }: ProjectMeta): string {
-  const first = versions[0];
-  const last = versions.at(-1);
+  const [first] = versions;
+  const last = versions.at(LAST_ITEM);
   return [
     first && last && first !== last ? `${first}–${last}` : (first ?? ''),
     type === 'Datapack' ? '' : loaders.join(', '),
