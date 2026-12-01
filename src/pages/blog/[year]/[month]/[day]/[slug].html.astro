@@ -16,7 +16,8 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  // getStaticPaths runs outside the page's module scope, so this constant cannot live at the top of the file.
+  // getStaticPaths runs outside the page's module scope, so this constant cannot live at the top of the file:
+  // https://docs.astro.build/en/reference/routing-reference/#getstaticpaths
   const POST_STEP = 1;
   const posts = (await getCollection('blog')).sort(newestPostFirst);
 
