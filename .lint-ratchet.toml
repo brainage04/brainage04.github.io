@@ -1,2 +1,9 @@
 [ratchet]
 js = true
+
+[ratchet.exempt]
+# Test files hold expected values: the literal is the point of the test.
+"**/*.test.ts" = ["no-magic-numbers"]
+"**/*.test.mjs" = ["no-magic-numbers"]
+# Astro's type reference file, no executable code. The shared eslint preset ignores it.
+"src/env.d.ts" = ["no-magic-numbers"]
