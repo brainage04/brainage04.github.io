@@ -9,11 +9,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 91.6,
+        percentage: 92,
       },
       {
         name: 'Python',
-        percentage: 8.4,
+        percentage: 8,
       },
     ],
     category: 'small-minecraft-mods',
@@ -71,7 +71,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'CSS',
-        percentage: 23.7,
+        percentage: 23.5,
       },
       {
         name: 'TypeScript',
@@ -79,7 +79,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'JavaScript',
-        percentage: 4.5,
+        percentage: 4.6,
       },
     ],
     category: 'websites',
@@ -92,7 +92,7 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 81.4,
+        percentage: 81.5,
       },
       {
         name: 'Astro',
@@ -100,7 +100,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'CSS',
-        percentage: 6.3,
+        percentage: 6.2,
       },
       {
         name: 'JavaScript',
@@ -152,15 +152,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.9,
+        percentage: 50.6,
       },
       {
         name: 'Astro',
-        percentage: 26.3,
+        percentage: 26.4,
       },
       {
         name: 'JavaScript',
-        percentage: 22.5,
+        percentage: 22.6,
       },
       {
         name: 'CSS',
@@ -359,11 +359,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 99.2,
+        percentage: 99.4,
       },
       {
         name: 'Shell',
-        percentage: 0.8,
+        percentage: 0.6,
       },
     ],
     category: 'discord-bots',
@@ -513,11 +513,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 93.8,
+        percentage: 80.6,
       },
       {
         name: 'Python',
-        percentage: 6.2,
+        percentage: 19.4,
       },
     ],
     category: 'minecraft-dev-tools',
