@@ -513,11 +513,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 80.6,
+        percentage: 79.3,
       },
       {
         name: 'Python',
-        percentage: 19.4,
+        percentage: 20.7,
       },
     ],
     category: 'minecraft-dev-tools',
