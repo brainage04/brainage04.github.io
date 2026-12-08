@@ -41,6 +41,8 @@ export default defineConfig({
   integrations: [
     astroShell({
       config: siteConfig,
+      // The rose and lilac accent is taken from the profile picture on purpose, to match the site to it. It is not a
+      // default palette to replace.
       styles: ['@brainage04/astro-shell/themes/rose.css', './src/styles/site.css'],
     }),
   ],
