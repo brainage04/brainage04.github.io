@@ -38,7 +38,9 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
       <header class="post-header">
         <a class="back-link" href={withBase('/blog/')}>All posts</a>
         <h1>{title}</h1>
-        <p class="post-meta">{date} &middot; {readingMinutes} min read</p>
+        <p class="post-meta">
+          <time datetime={pubDate.toISOString()}>{date}</time> &middot; {readingMinutes} min read
+        </p>
       </header>
 
       {
