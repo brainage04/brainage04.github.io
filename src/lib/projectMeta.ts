@@ -24,7 +24,7 @@ const sideLabels: Record<ModSide, string> = {
 const LAST_ITEM = -1;
 
 /**
- * The muted detail line on a project card, e.g. `1.21.1–26.2 | fabric, neoforge | server-side` (shown in capitals):
+ * The muted detail line on a project card, e.g. `1.21.1–26.2 | fabric, neoforge | server-side`:
  * the Minecraft version, or the oldest and newest of several, then the loaders and the side. Unknown parts are left
  * out, and datapacks never list loaders.
  */
