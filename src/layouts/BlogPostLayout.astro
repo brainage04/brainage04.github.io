@@ -21,14 +21,13 @@ const MIN_TOC_HEADINGS = 4;
 export interface Props {
   title: string;
   pubDate: Date;
-  topic: string;
   readingMinutes: number;
   headings?: Heading[];
   previous?: PostLink;
   next?: PostLink;
 }
 
-const { title, pubDate, topic, readingMinutes, headings = [], previous, next } = Astro.props;
+const { title, pubDate, readingMinutes, headings = [], previous, next } = Astro.props;
 const date = formatBlogDate(pubDate);
 const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH || heading.depth === TOC_MAX_DEPTH);
 ---
@@ -38,12 +37,8 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
     <div class="post-body">
       <header class="post-header">
         <a class="back-link" href={withBase('/blog/')}>All posts</a>
-        <div class="meta-row post-meta">
-          <span>{topic}</span>
-          <span>{date}</span>
-          <span>{readingMinutes} min read</span>
-        </div>
         <h1>{title}</h1>
+        <p class="post-meta">{date} &middot; {readingMinutes} min read</p>
       </header>
 
       {
@@ -117,11 +112,8 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
   }
 
   .post-meta {
-    gap: 0.45rem 1rem;
-  }
-
-  .post-meta span:first-child {
-    color: var(--accent-primary);
+    margin: 0;
+    color: var(--foreground2);
   }
 
   h1 {

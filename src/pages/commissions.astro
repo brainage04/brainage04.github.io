@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import ProjectList from '../components/ProjectList.astro';
-import ProjectSourceNote from '../components/ProjectSourceNote.astro';
 import { commissionExtras, commissionExtrasNote, commissionPortfolio, commissionRates } from '../data/commissions';
 import { projects, projectSizes } from '../data/projects';
 import { socials } from '../data/socials';
@@ -114,7 +113,6 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
 
     <section aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Portfolio</h2>
-      <ProjectSourceNote />
       {
         portfolioSections.map((section) => (
           <section class="portfolio-section" id={section.id} aria-labelledby={`${section.id}-title`}>

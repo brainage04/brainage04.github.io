@@ -26,7 +26,7 @@ The side says where a mod must be installed, and is reviewed by hand in `src/dat
 
 Only public repositories are catalogued, and icons are verified with an anonymous request, so every repository link and `raw.githubusercontent.com` icon works for visitors. A repository made private later disappears at the next sync; until then (or in a stale checkout) its icon fails to load and the card falls back to the category mark it shows without an icon instead of breaking the page.
 
-Closed-source projects live in `src/data/closedSourceProjects.ts` and are merged into the catalogue, so the sync never removes them. Each entry's description must match its private repository's GitHub description; its loaders and versions are read from the repository's files by the same rules, its side is reviewed in `src/data/projectSides.ts`, and its icon is bundled from `src/assets/projects`. Their card titles are plain text with no repository link, which a note above each card list explains. If one is made public and starred into a list, the build fails until its hand-written entry is removed.
+Closed-source projects live in `src/data/closedSourceProjects.ts` and are merged into the catalogue, so the sync never removes them. Each entry's description must match its private repository's GitHub description; its loaders and versions are read from the repository's files by the same rules, its side is reviewed in `src/data/projectSides.ts`, and its icon is bundled from `src/assets/projects`. Their card titles are plain text with no repository link. If one is made public and starred into a list, the build fails until its hand-written entry is removed.
 
 ## Validation
 

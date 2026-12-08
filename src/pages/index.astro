@@ -3,7 +3,6 @@ import ProfileCard from '@brainage04/astro-shell/components/ProfileCard.astro';
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import { withBase } from '@brainage04/astro-shell/withBase';
 import ProjectList from '../components/ProjectList.astro';
-import ProjectSourceNote from '../components/ProjectSourceNote.astro';
 import { commissionPortfolio, featuredPortfolio } from '../data/commissions';
 import { groupProjects, projects } from '../data/projects';
 import { socials } from '../data/socials';
@@ -54,7 +53,6 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
         <h2 id="featured-projects-heading">Featured projects</h2>
         <a href={withBase('/projects/')}>View the full catalogue</a>
       </div>
-      <ProjectSourceNote />
       <ProjectList projects={featuredProjects} />
     </section>
   </div>

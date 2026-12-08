@@ -1,9 +1,7 @@
 ---
 title: 'My second blog - an update!'
-description: 'An update to my first blog after several months.'
 pubDate: 2025-05-06T14:08:20+10:00
 slug: '2025/05/06/my-second-blog.html'
-topic: 'Project update'
 ---
 
 A lot has happened since my last blog (which was over 6 months ago now):

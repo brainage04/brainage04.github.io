@@ -1,6 +1,5 @@
 ---
 import ProjectList from '../../components/ProjectList.astro';
-import ProjectSourceNote from '../../components/ProjectSourceNote.astro';
 import { groupProjects, projects } from '../../data/projects';
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import { pluralize } from '../../lib/pluralize';
@@ -12,7 +11,6 @@ const projectGroups = groupProjects(projects);
   <div class="page-sections">
     <section aria-labelledby="projects-title">
       <h1 id="projects-title">Projects</h1>
-      <ProjectSourceNote />
       <div class="category-list">
         {
           projectGroups.map((group) => (

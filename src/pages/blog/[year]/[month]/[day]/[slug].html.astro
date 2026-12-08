@@ -50,7 +50,6 @@ const { Content, headings } = await render(post);
 <BlogPostLayout
   title={post.data.title}
   pubDate={post.data.pubDate}
-  topic={post.data.topic}
   readingMinutes={readingMinutes(post.body)}
   headings={headings}
   previous={previous}
