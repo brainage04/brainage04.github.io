@@ -10,7 +10,7 @@ on:
 
 jobs:
   deploy:
-    uses: brainage04/AstroShell/.github/workflows/site-deploy.yml@b181a2e2ded08a05e25ad05487c7683ec2644fa8 # v0.8.0
+    uses: brainage04/AstroShell/.github/workflows/site-deploy.yml@895df72f03367865d58e32dae2302a7c5ecd4cca # v0.9.0
     permissions:
       contents: read
       pages: write
