@@ -66,20 +66,20 @@ export const generatedProjects: Project[] = [
     description: 'Shared Astro shell and WebTUI foundation for the sites in this workspace.',
     languages: [
       {
-        name: 'Astro',
-        percentage: 56.9,
-      },
-      {
-        name: 'CSS',
-        percentage: 23.5,
-      },
-      {
         name: 'TypeScript',
-        percentage: 14.9,
+        percentage: 31.8,
+      },
+      {
+        name: 'Astro',
+        percentage: 31.4,
       },
       {
         name: 'JavaScript',
-        percentage: 4.6,
+        percentage: 23.7,
+      },
+      {
+        name: 'CSS',
+        percentage: 13.1,
       },
     ],
     category: 'websites',
@@ -92,11 +92,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 81.5,
+        percentage: 82,
       },
       {
         name: 'Astro',
-        percentage: 11.6,
+        percentage: 11.1,
       },
       {
         name: 'CSS',
@@ -152,15 +152,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.6,
+        percentage: 51.1,
       },
       {
         name: 'Astro',
-        percentage: 26.4,
+        percentage: 25.8,
       },
       {
         name: 'JavaScript',
-        percentage: 22.6,
+        percentage: 22.8,
       },
       {
         name: 'CSS',
@@ -391,7 +391,7 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 70.2,
+        percentage: 70.3,
       },
       {
         name: 'Python',
@@ -399,7 +399,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'Astro',
-        percentage: 7.3,
+        percentage: 7.2,
       },
       {
         name: 'CSS',
@@ -463,15 +463,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Astro',
-        percentage: 56.9,
+        percentage: 56.4,
       },
       {
         name: 'TypeScript',
-        percentage: 37.7,
+        percentage: 38.2,
       },
       {
         name: 'CSS',
-        percentage: 4.5,
+        percentage: 4.6,
       },
       {
         name: 'JavaScript',
@@ -513,11 +513,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 79.2,
+        percentage: 79.1,
       },
       {
         name: 'Python',
-        percentage: 20.8,
+        percentage: 20.9,
       },
     ],
     category: 'minecraft-dev-tools',
