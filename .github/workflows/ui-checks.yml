@@ -1,0 +1,52 @@
+name: UI checks
+
+# Runs the brainage04/WebUiChecks kit (touch, throttled-3G load, layout and keyboard-only checks) against the built
+# site. The kit repository is private, so the job needs a read-only token in the WEB_UI_CHECKS_TOKEN secret.
+# Dependabot pull requests read Dependabot secrets, so add the secret there too.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    env:
+      WEB_UI_CHECKS_TOKEN: ${{ secrets.WEB_UI_CHECKS_TOKEN }}
+    steps:
+      - name: Require the kit token
+        run: test -n "$WEB_UI_CHECKS_TOKEN" || { echo "::error::Add a read-only token for brainage04/WebUiChecks as the WEB_UI_CHECKS_TOKEN secret."; exit 1; }
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/ui/package-lock.json
+
+      - name: Let npm fetch the kit with the token
+        run: |
+          git config --global url."https://x-access-token:${WEB_UI_CHECKS_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git config --global --add url."https://x-access-token:${WEB_UI_CHECKS_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run UI checks
+        run: CHROMIUM_PATH="$(command -v google-chrome)" npm run test:ui
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-checks
+          path: tests/ui/test-results
+          if-no-files-found: ignore
