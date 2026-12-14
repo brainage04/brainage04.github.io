@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "eslint . --max-warnings=0 && astro-shell-copy-lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -16,13 +16,13 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.4.10",
-    "@brainage04/astro-shell": "0.9.0",
+    "@astrojs/markdown-satteri": "0.5.0",
+    "@brainage04/astro-shell": "0.10.0",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "astro": "7.4.14",
+    "astro": "7.5.0",
     "eslint": "10.16.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
