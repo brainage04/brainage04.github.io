@@ -6,7 +6,7 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@brainage04/web-ui-checks": "git+https://github.com/brainage04/WebUiChecks.git#01074c539b2f2f73421cdb31ec2d6cc5c7be2185",
+    "@brainage04/web-ui-checks": "git+https://github.com/brainage04/WebUiChecks.git#5484fd22ed9bd6b1fdfeb2806aebda2a35d26aa2",
     "@playwright/test": "1.65.2"
   }
 }
