@@ -1,8 +1,8 @@
 name: UI checks
 
 # Runs the brainage04/WebUiChecks kit (touch, throttled-3G load, layout and keyboard-only checks) against the built
-# site. The kit repository is private, so the job needs a read-only token in the WEB_UI_CHECKS_TOKEN secret.
-# Dependabot pull requests read Dependabot secrets, so add the secret there too.
+# site. The kit repo is private, so the job needs a read-only token in the WEB_UI_CHECKS_TOKEN secret.
+# Dependabot PRs read Dependabot secrets, so add the secret there too.
 on:
   pull_request:
   push:
