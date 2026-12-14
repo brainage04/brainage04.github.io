@@ -11,11 +11,16 @@ jobs:
   auto-merge:
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
+    concurrency:
+      group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     steps:
       - name: Read the update type
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
+      # sync-projects.yml pushes directly to main, so we gate this merge here.
+      # After retrying a failed Validate run, rerun this job on the same head.
       - name: Merge minor and patch updates after Validate
         if: steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch'
         env:
@@ -33,7 +38,7 @@ jobs:
             read -r head status conclusion <<< "$run"
             if [[ "$status" == completed ]]; then
               if [[ "$head" != "$SHA" || "$conclusion" != success ]] || (( SECONDS >= VALIDATE_WAIT_SECONDS )); then
-                echo "Validate for $SHA did not succeed within the wait limit: $run" >&2
+                echo "No timely matching Validate success for $SHA: $run" >&2
                 exit 1
               fi
               gh pr merge "$PR_URL" --squash --match-head-commit "$SHA"
