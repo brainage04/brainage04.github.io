@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export ASTRO_TELEMETRY_DISABLED=1
+mkdir verify-proof
+sandbox=$(mktemp -d "$PWD/.verify.XXXXXX")
+trap 'rm -r -- "$sandbox"' EXIT
+npm install --prefix "$sandbox" --ignore-scripts --no-fund --no-audit playwright-core@1.66.0
+npm ci --no-fund --no-audit
+npm run build
+
+export CHROMIUM_PATH
+a=$(command -v chromium)
+CHROMIUM_PATH=$a
+node --input-type=commonjs - "$sandbox" <<'NODE'
+const { chromium } = require(process.argv[2] + '/node_modules/playwright-core');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const out = 'verify-proof/';
+(async () => {
+  const context = await chromium.launchPersistentContext('', {
+    executablePath: process.env.CHROMIUM_PATH, headless: true, chromiumSandbox: true,
+    
+  });
+  try {
+    const page = context.pages()[0];
+    page.setDefaultTimeout(10000);
+    const proof = async id => {
+      console.log(id, page.url());
+      fs.writeFileSync(out + id + '.aria', await page.locator('body').ariaSnapshot());
+      await page.screenshot({ path: out + id + '.png' });
+    };
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== 'http://127.0.0.1') return route.abort();
+      const path = 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
+      return fs.existsSync(path) ? route.fulfill({ path }) : route.fulfill({ status: 404, path: 'dist/404.html' });
+    });
+    await page.goto('http://127.0.0.1/');
+    console.log('Loaded', await page.title());
+    await page.getByText('Thomas / brainage04', { exact: true }).first().waitFor();
+    await page.getByRole('link', { name: 'View the full catalogue' }).click();
+    await page.waitForURL('**/projects/');
+    await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor();
+    const summary = page.locator('summary').filter({ hasText: 'Discord' });
+    await summary.click();
+    await page.getByText('HiBackBot', { exact: true }).first().waitFor();
+    console.log('Discord: HiBackBot');
+    await proof('catalogue');
+    console.log('Verified brainage04.github.io');
+  } finally {
+    await context.close();
+  }
+})();
+NODE
