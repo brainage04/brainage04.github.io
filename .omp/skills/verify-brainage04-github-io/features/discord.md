@@ -15,7 +15,7 @@ Open **Discord Bots & Plugins** on `/projects/`.
 
 Preconditions: Use a fresh page with collapsed groups.
 
-- **Expand.** Click the `summary` containing `Discord`. Require **HiBackBot** in the open group and inspect `catalogue.png`.
+- **Expand.** Click the `summary` containing `Discord`. Require **HiBackBot** in the open group and inspect `discord.png`.
 
 ## Gotchas
 

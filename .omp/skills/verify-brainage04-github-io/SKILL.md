@@ -26,8 +26,8 @@ Follow the profile page link to the catalogue and expand the Discord group. Play
 
 ## Evidence
 
-Require exit zero and `Verified brainage04.github.io` in the log. Require `Discord: HiBackBot`. Inspect `catalogue.png` and `catalogue.aria` for the open group and bot.
+Require exit zero and `Verified brainage04.github.io` in the log. Compare `profile`, `projects` and `discord` snapshots for the owner, closed catalogue and visible HiBackBot entry.
 
 ## Cleanup
 
-The helper closes Chromium and removes its temporary dependencies. Move even partial output with `mv verify-proof "$proof/"`. Check `test -s "$proof"/verify-proof/*.aria` and inspect each image there before discarding the checkout.
+The helper closes Chromium and removes its temporary dependencies. Move even partial output with `mv verify-proof "$proof/"`. Run `for id in profile projects discord; do test -s "$proof/verify-proof/$id.aria" || exit 1; done` and inspect all three images before discarding the checkout.
