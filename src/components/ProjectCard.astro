@@ -58,7 +58,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
       )}
     </Heading>
     {meta && <p class="project-meta">{meta}</p>}
-    {project.description && <p class="project-description">{project.description}</p>}
+    {project.description && <p class="project-description">{project.description.replace(/ (?=\S+$)/, '\u00a0')}</p>}
     {languages && (
       <p class="project-languages">
         <span class="sr-only">Languages: </span>
@@ -159,8 +159,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     justify-content: safe center;
     gap: 0.25rem;
     overflow: hidden;
-    /* Slimmer than the inline padding, so the divider's spacing still leaves room for every description line. */
-    padding: 0.55rem 1rem;
+    padding: 0.55rem;
   }
 
   /* Titles wrap only at the <wbr> between camel-case words and before the dots of a domain name. */
