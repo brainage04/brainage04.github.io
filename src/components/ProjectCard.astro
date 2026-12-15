@@ -172,11 +172,10 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     word-break: normal;
   }
 
-  /* Dimmer than the description but still above 5:1 contrast on the card (WCAG AA for its small size). */
   .project-meta {
     max-width: none;
     margin: 0;
-    color: color-mix(in srgb, var(--foreground2) 80%, var(--surface-raised));
+    color: var(--foreground2);
     font: 700 0.68rem/1.4 var(--font-mono);
   }
 

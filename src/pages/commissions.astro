@@ -268,7 +268,8 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
   .currency-select::after {
     content: '›';
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: 50%;
+    translate: 0 -50%;
     inset-inline-end: 0.05em;
     color: var(--accent-primary);
     rotate: 90deg;
@@ -277,6 +278,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
 
   .currency-select select {
     appearance: none;
+    min-block-size: var(--control-height);
     margin: 0;
     padding: 0 calc(1ch + 1em) 0 0.05em;
     border: 0;
