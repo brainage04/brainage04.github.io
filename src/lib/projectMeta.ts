@@ -56,11 +56,24 @@ export function projectMeta(project: Project & { type?: ProjectType }): string {
   });
 }
 
+const siteTitles: Record<string, string> = {
+  AvatarDownloader: 'Avatar Downloader',
+  BakingCookingRecipes: 'Baking Cooking Recipes',
+  ConversationExporter: 'Conversation Exporter',
+  GifStudio: 'Gif Studio',
+  RevengeVencordPluginTemplate: 'Revenge Vencord Plugin Template',
+  SkyportMinigames: 'Skyport Minigames',
+  SocialEmbedFixer: 'Social Embed Fixer',
+  WebTuiAstroTemplate: 'WebTUI Astro Template',
+};
+
 /**
  * A project name split at its camel-case humps (`TwitchPlaysMinecraft` → Twitch, Plays, Minecraft; `BrainageHUD` →
  * Brainage, HUD) and before the dots of a domain name (`brainage04.github.io` → brainage04, .github, .io), so a card
  * title can wrap between words but never inside one, and a domain still fits a phone-width card.
  */
 export function titleSegments(name: string): string[] {
+  const title = siteTitles[name];
+  if (typeof title === 'string') return [title];
   return name.split(/(?<=[a-z\d])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=.)(?=\.)/u);
 }

@@ -25,7 +25,6 @@ const { project, headingLevel = headingLevels.list, showLanguages = true } = Ast
 const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
 const meta = projectMeta(project);
-// The name split at its camel-case humps, joined by <wbr> below: a long name wraps between words, never inside one.
 const segments = titleSegments(project.name);
 const languages = showLanguages
   ? project.languages.map(({ name, percentage }) => `${name} ${percentage}%`).join(' · ')
