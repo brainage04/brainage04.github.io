@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.0",
-    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/1804aa74ce3477d7d43896a72f21fa6eb90f2945",
+    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/cfa1c81ae238939631831d3a838d3f204f998e7b",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
