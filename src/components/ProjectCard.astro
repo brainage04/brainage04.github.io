@@ -161,7 +161,6 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     padding: 0.55rem;
   }
 
-  /* Titles wrap only at the <wbr> between camel-case words and before the dots of a domain name. */
   .project-title {
     margin: 0;
     font-size: 1.15rem;
@@ -235,7 +234,14 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     }
 
     .project-content {
+      container-type: inline-size;
       padding: var(--card-padding);
+    }
+
+    @container (width < 9rem) {
+      .project-title {
+        font-size: 1rem;
+      }
     }
   }
 </style>

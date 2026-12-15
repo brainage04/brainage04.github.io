@@ -8,6 +8,10 @@
   gap: var(--section-space);
 }
 
+.site-header .nav-links {
+  column-gap: var(--site-gutter);
+}
+
 .project-description,
 .project-meta,
 .capability-list p,
