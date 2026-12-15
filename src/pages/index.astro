@@ -36,15 +36,13 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
         <h2 id="build-summary-title">Projects</h2>
       </div>
       <div class="capability-list">
-        {
-          projectGroups.map((group) => (
-            <article>
-              <h3>{group.label}</h3>
-              <span class="category-count">{pluralize(group.projects.length, 'project')}</span>
-              <p>{group.description}</p>
-            </article>
-          ))
-        }
+        {projectGroups.map((group) => (
+          <article>
+            <h3>{group.label}</h3>
+            <span class="category-count">{pluralize(group.projects.length, 'project')}</span>
+            <p>{group.description}</p>
+          </article>
+        ))}
       </div>
     </section>
 

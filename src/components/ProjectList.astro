@@ -14,11 +14,9 @@ const { projects, headingLevel, showLanguages } = Astro.props;
 ---
 
 <div class="project-list">
-  {
-    projects.map((project) => (
-      <ProjectCard project={project} headingLevel={headingLevel} showLanguages={showLanguages} />
-    ))
-  }
+  {projects.map((project) => (
+    <ProjectCard project={project} headingLevel={headingLevel} showLanguages={showLanguages} />
+  ))}
 </div>
 
 <style>

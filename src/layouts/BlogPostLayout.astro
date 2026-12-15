@@ -36,27 +36,27 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
   <article class="blog-article page-sections">
     <div class="post-body">
       <header class="post-header">
-        <a class="back-link" href={withBase('/blog/')}>All posts</a>
+        <a class="back-link" href={withBase('/blog/')}>
+          All posts
+        </a>
         <h1>{title}</h1>
         <p class="post-meta">
           <time datetime={pubDate.toISOString()}>{date}</time> &middot; {readingMinutes} min read
         </p>
       </header>
 
-      {
-        tocHeadings.length >= MIN_TOC_HEADINGS && (
-          <details class="post-toc">
-            <summary>On this page</summary>
-            <ol>
-              {tocHeadings.map((heading) => (
-                <li data-depth={heading.depth}>
-                  <a href={`#${heading.slug}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
-          </details>
-        )
-      }
+      {tocHeadings.length >= MIN_TOC_HEADINGS && (
+        <details class="post-toc">
+          <summary>On this page</summary>
+          <ol>
+            {tocHeadings.map((heading) => (
+              <li data-depth={heading.depth}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
 
       <div class="prose">
         <slot />
@@ -66,24 +66,20 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
     <footer>
       <nav class="post-navigation" aria-label="Blog post navigation">
         <div>
-          {
-            previous && (
-              <a href={previous.href}>
-                <span>Previous post</span>
-                <strong>{previous.title}</strong>
-              </a>
-            )
-          }
+          {previous && (
+            <a href={previous.href}>
+              <span>Previous post</span>
+              <strong>{previous.title}</strong>
+            </a>
+          )}
         </div>
         <div>
-          {
-            next && (
-              <a href={next.href}>
-                <span>Next post</span>
-                <strong>{next.title}</strong>
-              </a>
-            )
-          }
+          {next && (
+            <a href={next.href}>
+              <span>Next post</span>
+              <strong>{next.title}</strong>
+            </a>
+          )}
         </div>
       </nav>
     </footer>
@@ -121,7 +117,7 @@ const tocHeadings = headings.filter((heading) => heading.depth === TOC_MIN_DEPTH
   h1 {
     max-width: 20ch;
     margin: 0;
-    font-size: clamp(2.2rem, 7vw, 4.8rem);
+    font-size: clamp(1.5rem, 7vw, 4.8rem);
     line-height: 0.96;
     letter-spacing: -0.06em;
   }

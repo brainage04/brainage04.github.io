@@ -41,36 +41,30 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
 <article class="project-card">
   <div class="project-visual" data-category={project.category} aria-hidden="true">
-    {
-      icon ? (
-        <Image {...iconImage(icon)} class:list={{ pixelated: project.iconPixelated }} alt="" />
-      ) : (
-        <span class="project-mark">{category.mark}</span>
-      )
-    }
+    {icon ? (
+      <Image {...iconImage(icon)} class:list={{ pixelated: project.iconPixelated }} alt="" />
+    ) : (
+      <span class="project-mark">{category.mark}</span>
+    )}
   </div>
   <div class="project-content">
     <Heading class="project-title">
-      {
-        project.url ? (
-          <a href={project.url}>
-            {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
-          </a>
-        ) : (
-          segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))
-        )
-      }
+      {project.url ? (
+        <a href={project.url}>
+          {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
+        </a>
+      ) : (
+        segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))
+      )}
     </Heading>
     {meta && <p class="project-meta">{meta}</p>}
     {project.description && <p class="project-description">{project.description}</p>}
-    {
-      languages && (
-        <p class="project-languages">
-          <span class="sr-only">Languages: </span>
-          {languages}
-        </p>
-      )
-    }
+    {languages && (
+      <p class="project-languages">
+        <span class="sr-only">Languages: </span>
+        {languages}
+      </p>
+    )}
   </div>
 </article>
 

@@ -43,8 +43,7 @@ export const closedSourceProjects: Project[] = [
   },
   {
     name: 'SparringBots',
-    description:
-      "Highly intelligent PvP bots that play like competent players, using heuristics plus imitation learning from real players' matches.",
+    description: 'PvP bots use heuristics and imitation learning to copy how people play in real matches.',
     icon: sparringBotsIcon,
     languages: [],
     category: 'large-minecraft-mods',

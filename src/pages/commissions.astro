@@ -47,58 +47,56 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
       <h2 id="rates-title">
         Rates in
         <span class="currency-select">
-          <label class="sr-only" for="rate-currency">Currency</label>
-          {
-            /* A native select, as on the Skyport Minigames site: the system draws the option list, so it always fits
-               the screen. Disabled until the script below can convert prices. */
-          }
+          <label class="sr-only" for="rate-currency">
+            Currency
+          </label>
+          {/* A native select, as on the Skyport Minigames site: the system draws the option list, so it always fits
+               the screen. Disabled until the script below can convert prices. */}
           <select id="rate-currency" name="currency" autocomplete="off" disabled>
-            {
-              Object.entries(currencies).map(([code, currency]) => (
-                <option value={code} selected={code === baseCurrency}>
-                  {currency.label}
-                </option>
-              ))
-            }
+            {Object.entries(currencies).map(([code, currency]) => (
+              <option value={code} selected={code === baseCurrency}>
+                {currency.label}
+              </option>
+            ))}
           </select>
         </span>
       </h2>
       <div class="rate-note">
-        <p id="rate-note" aria-live="polite" data-usd-note={usdNote}>{usdNote}</p>
-        <p class="rate-note-sizer" aria-hidden="true">{longestNote}</p>
+        <p id="rate-note" aria-live="polite" data-usd-note={usdNote}>
+          {usdNote}
+        </p>
+        <p class="rate-note-sizer" aria-hidden="true">
+          {longestNote}
+        </p>
       </div>
       <div class="rate-grid">
-        {
-          commissionRates.map((rate, index) => (
-            <article class:list={{ 'rate-wide': index === FIRST_RATE_INDEX }}>
-              <div class="rate-head">
-                <h3>{rate.name}</h3>
-                <p class="price" data-usd={rate.usd} data-kind={rate.kind}>
-                  {formatPrice(rate.usd, rate.kind)}
-                </p>
-                {rate.time && <p class="rate-time">{rate.time}</p>}
-              </div>
-              <p>{rate.examples}</p>
-            </article>
-          ))
-        }
+        {commissionRates.map((rate, index) => (
+          <article class:list={{ 'rate-wide': index === FIRST_RATE_INDEX }}>
+            <div class="rate-head">
+              <h3>{rate.name}</h3>
+              <p class="price" data-usd={rate.usd} data-kind={rate.kind}>
+                {formatPrice(rate.usd, rate.kind)}
+              </p>
+              {rate.time && <p class="rate-time">{rate.time}</p>}
+            </div>
+            <p>{rate.examples}</p>
+          </article>
+        ))}
       </div>
       <div class="rate-extras">
         <h3 id="extras-title">Extras</h3>
         <dl aria-labelledby="extras-title">
-          {
-            commissionExtras.map((extra) => (
-              <div>
-                <dt>{extra.topic}</dt>
-                {extra.adjustments.map((adjustment) => (
-                  <dd>
-                    <span>{adjustment.condition}</span>
-                    <strong>{adjustment.change}</strong>
-                  </dd>
-                ))}
-              </div>
-            ))
-          }
+          {commissionExtras.map((extra) => (
+            <div>
+              <dt>{extra.topic}</dt>
+              {extra.adjustments.map((adjustment) => (
+                <dd>
+                  <span>{adjustment.condition}</span>
+                  <strong>{adjustment.change}</strong>
+                </dd>
+              ))}
+            </div>
+          ))}
         </dl>
         <p class="extras-note">{commissionExtrasNote}</p>
       </div>
@@ -107,20 +105,20 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
     <section aria-labelledby="terms-title">
       <h2 id="terms-title">How it works</h2>
       <ul class="terms">
-        {terms.map((term) => <li>{term}</li>)}
+        {terms.map((term) => (
+          <li>{term}</li>
+        ))}
       </ul>
     </section>
 
     <section aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Portfolio</h2>
-      {
-        portfolioSections.map((section) => (
-          <section class="portfolio-section" id={section.id} aria-labelledby={`${section.id}-title`}>
-            <h3 id={`${section.id}-title`}>{section.title}</h3>
-            <ProjectList projects={section.items} headingLevel={headingLevels.nestedList} showLanguages={false} />
-          </section>
-        ))
-      }
+      {portfolioSections.map((section) => (
+        <section class="portfolio-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+          <h3 id={`${section.id}-title`}>{section.title}</h3>
+          <ProjectList projects={section.items} headingLevel={headingLevels.nestedList} showLanguages={false} />
+        </section>
+      ))}
     </section>
   </div>
 </SiteLayout>

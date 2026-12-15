@@ -11,7 +11,9 @@ const posts = (await getCollection('blog')).sort(newestPostFirst);
   <div class="blog-index page-sections">
     <h1 class="sr-only">Blog</h1>
     <div class="post-list">
-      {posts.map((post) => <BlogCard post={post} />)}
+      {posts.map((post) => (
+        <BlogCard post={post} />
+      ))}
     </div>
   </div>
 </SiteLayout>

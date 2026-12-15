@@ -8,6 +8,13 @@
   gap: var(--section-space);
 }
 
+.project-description,
+.project-meta,
+.capability-list p,
+.prose p {
+  text-wrap: balance;
+}
+
 .page-sections > :not(.sr-only) ~ * {
   padding-block-start: var(--section-space);
   border-block-start: 1px solid var(--border-subtle);

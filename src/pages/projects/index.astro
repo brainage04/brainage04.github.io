@@ -12,27 +12,25 @@ const projectGroups = groupProjects(projects);
     <section aria-labelledby="projects-title">
       <h1 id="projects-title">Projects</h1>
       <div class="category-list">
-        {
-          projectGroups.map((group) => (
-            <details class="project-group" id={group.id}>
-              <summary>
-                <span>{group.label}</span>
-                <small>{pluralize(group.projects.length, 'project')}</small>
-              </summary>
-              <div class="subcategory-list">
-                {group.subgroups.map((subgroup) => (
-                  <section class="project-subgroup" aria-labelledby={`${subgroup.id}-title`}>
-                    <div class="subcategory-heading">
-                      <h2 id={`${subgroup.id}-title`}>{subgroup.label}</h2>
-                      <small>{pluralize(subgroup.projects.length, 'project')}</small>
-                    </div>
-                    <ProjectList projects={subgroup.projects} />
-                  </section>
-                ))}
-              </div>
-            </details>
-          ))
-        }
+        {projectGroups.map((group) => (
+          <details class="project-group" id={group.id}>
+            <summary>
+              <span>{group.label}</span>
+              <small>{pluralize(group.projects.length, 'project')}</small>
+            </summary>
+            <div class="subcategory-list">
+              {group.subgroups.map((subgroup) => (
+                <section class="project-subgroup" aria-labelledby={`${subgroup.id}-title`}>
+                  <div class="subcategory-heading">
+                    <h2 id={`${subgroup.id}-title`}>{subgroup.label}</h2>
+                    <small>{pluralize(subgroup.projects.length, 'project')}</small>
+                  </div>
+                  <ProjectList projects={subgroup.projects} />
+                </section>
+              ))}
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   </div>
