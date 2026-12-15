@@ -34,5 +34,4 @@ export const featuredOrder = ['MagicCarpet', 'ProceduralDungeon', 'FortniteInMin
 export const excludedRepositories = {
   'brainage04/baritone': 'A fork of Baritone, not my own project.',
   'brainage04/ContainerExport': 'A throwaway client-side dev tool.',
-  'brainage04/NPCAddons': 'Hypixel SkyBlock automation; kept off by choice.',
 };
