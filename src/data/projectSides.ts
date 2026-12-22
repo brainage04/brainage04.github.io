@@ -63,6 +63,5 @@ export const projectSides: Record<string, ReviewedSide> = {
   Telekinesis: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
   TextureAtlasGenerator: { side: 'client', source: 'README: "A client-side Fabric and NeoForge mod"' },
   ToggleSprint: { side: 'client', source: 'README: "a client-side Forge mod for Minecraft 1.8.9"' },
-  TwitchPlaysMinecraft: { side: 'client', source: 'README (private repo): "a client-side Minecraft 26.2 mod"' },
   VeinMiner: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
 };

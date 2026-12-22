@@ -19,7 +19,6 @@ describe('commissionPortfolio', () => {
       'BrainageMinigames:Large:Mod:Closed',
       'SparringBots:Large:Mod:Closed',
       'ProceduralDungeon:Large:Mod:Closed',
-      'TwitchPlaysMinecraft:Large:Mod:Closed',
       'FortniteInMinecraft:Large:Mod:Closed',
       'GenshinInMinecraft:Large:Mod:Closed',
       'BrainageHUD:Medium:Mod:Open',
@@ -45,7 +44,7 @@ describe('commissionPortfolio', () => {
   it('gives closed-source entries no repository link, no languages and a bundled, not remote, icon', () => {
     const closed = portfolio.filter(({ name }) => closedNames.includes(name));
 
-    expect(closed).toHaveLength(7);
+    expect(closed).toHaveLength(6);
     for (const item of closed) {
       expect(item.url).toBeUndefined();
       expect(item.languages).toEqual([]);
@@ -91,16 +90,16 @@ describe('commissionPortfolio', () => {
 });
 
 describe('featuredPortfolio', () => {
-  it('features every Large project, then MagicCarpet and IceSkates', () => {
+  it('features every Large project, then the first three Small ones', () => {
     expect(featuredPortfolio(commissionPortfolio(projects)).map(({ name }) => name)).toEqual([
       'BrainageMinigames',
       'SparringBots',
       'ProceduralDungeon',
-      'TwitchPlaysMinecraft',
       'FortniteInMinecraft',
       'GenshinInMinecraft',
       'MagicCarpet',
       'IceSkates',
+      'AcceleratedDamage',
     ]);
   });
 });

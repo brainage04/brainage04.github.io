@@ -176,7 +176,7 @@ describe('the site catalogue', () => {
       .find(({ id }) => id === 'minecraft-mods')
       ?.subgroups.find(({ id }) => id === 'large-minecraft-mods')
       ?.projects.map(({ name }) => name);
-    for (const name of ['BrainageMinigames', 'SparringBots', 'TwitchPlaysMinecraft', 'FortniteInMinecraft']) {
+    for (const name of ['BrainageMinigames', 'SparringBots', 'FortniteInMinecraft']) {
       expect(largeMods).toContain(name);
     }
     for (const closed of closedSourceProjects) {

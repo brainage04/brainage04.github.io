@@ -4,7 +4,6 @@ import fortniteInMinecraftIcon from '../assets/projects/fortniteinminecraft.png'
 import genshinInMinecraftIcon from '../assets/projects/genshininminecraft.png';
 import proceduralDungeonIcon from '../assets/projects/proceduraldungeon.png';
 import sparringBotsIcon from '../assets/projects/sparringbots.png';
-import twitchPlaysMinecraftIcon from '../assets/projects/twitchplaysminecraft.png';
 import type { Project } from './projects';
 
 /**
@@ -46,16 +45,6 @@ export const closedSourceProjects: Project[] = [
     description:
       "Highly intelligent PvP bots that play like competent players, using heuristics plus imitation learning from real players' matches.",
     icon: sparringBotsIcon,
-    languages: [],
-    category: 'large-minecraft-mods',
-    loaders: ['Fabric', 'NeoForge'],
-    versions: ['26.2'],
-  },
-  {
-    name: 'TwitchPlaysMinecraft',
-    description:
-      'Highly configurable mod that facilitates control of the player via Twitch chat commands, with the end goal of beating Minecraft.',
-    icon: twitchPlaysMinecraftIcon,
     languages: [],
     category: 'large-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],

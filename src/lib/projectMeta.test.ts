@@ -60,7 +60,7 @@ describe('projectMeta', () => {
 
 describe('titleSegments', () => {
   it('splits names at camel-case humps and before the dots of a domain name', () => {
-    expect(titleSegments('TwitchPlaysMinecraft')).toEqual(['Twitch', 'Plays', 'Minecraft']);
+    expect(titleSegments('FortniteInMinecraft')).toEqual(['Fortnite', 'In', 'Minecraft']);
     expect(titleSegments('BrainageHUD')).toEqual(['Brainage', 'HUD']);
     expect(titleSegments('HUDRendererLib')).toEqual(['HUD', 'Renderer', 'Lib']);
     expect(titleSegments('brainage04.github.io')).toEqual(['brainage04', '.github', '.io']);

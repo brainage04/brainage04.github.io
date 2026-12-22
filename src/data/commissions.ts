@@ -90,7 +90,6 @@ const portfolioEntries: PortfolioEntry[] = [
   { name: 'BrainageMinigames', type: 'Mod' },
   { name: 'SparringBots', type: 'Mod' },
   { name: 'ProceduralDungeon', type: 'Mod' },
-  { name: 'TwitchPlaysMinecraft', type: 'Mod' },
   { name: 'FortniteInMinecraft', type: 'Mod' },
   { name: 'GenshinInMinecraft', type: 'Mod' },
   { name: 'BrainageHUD', type: 'Mod' },
@@ -132,7 +131,7 @@ export function commissionPortfolio(catalogue: readonly Project[], entries = por
 }
 
 /** Small mods featured on the home page after every Large one. */
-const featuredSmallProjects = ['MagicCarpet', 'IceSkates'];
+const featuredSmallProjects = ['MagicCarpet', 'IceSkates', 'AcceleratedDamage'];
 
 /** The home page's featured projects: every Large portfolio project, then the featured Small ones, in portfolio order. */
 export function featuredPortfolio(portfolio: readonly PortfolioItem[]): PortfolioItem[] {

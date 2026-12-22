@@ -68,7 +68,7 @@ const siteTitles: Record<string, string> = {
 };
 
 /**
- * A project name split at its camel-case humps (`TwitchPlaysMinecraft` → Twitch, Plays, Minecraft; `BrainageHUD` →
+ * A project name split at its camel-case humps (`FortniteInMinecraft` → Fortnite, In, Minecraft; `BrainageHUD` →
  * Brainage, HUD) and before the dots of a domain name (`brainage04.github.io` → brainage04, .github, .io), so a card
  * title can wrap between words but never inside one, and a domain still fits a phone-width card.
  */
