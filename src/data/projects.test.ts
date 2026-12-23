@@ -151,6 +151,11 @@ describe('mod sides', () => {
         mod.name,
       ).toBe(true);
   });
+
+  it('reviews only projects in the catalogue', () => {
+    const names = projects.flatMap(projectNames);
+    for (const name of Object.keys(projectSides)) expect(names, name).toContain(name);
+  });
 });
 
 describe('the site catalogue', () => {
