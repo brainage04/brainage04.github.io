@@ -17,17 +17,13 @@ export const projectSides: Record<string, ReviewedSide> = {
     source: 'README: "install it on the server only, and vanilla clients can connect"',
   },
   ActionAssist: { side: 'client', source: 'README: "Do not install the mod on a dedicated server"' },
-  BetterVillagerTrades: {
-    side: 'server',
-    source: 'README: "Vanilla clients can join. Installing the matching mod on a client is optional"',
-  },
+  AdminToolkit: { side: 'server', source: 'README: "a server-side Fabric and NeoForge mod"' },
   BrainageHUD: { side: 'client', source: 'README: "a client-side Fabric and NeoForge mod"' },
   BrainageLib: {
     side: 'server',
     source: 'README: "a server-side Fabric and NeoForge library … Vanilla clients do not install it"',
   },
   BrainageMinigames: { side: 'server', source: 'README (private repo): "Clients do not need to install the mod"' },
-  BrainageServerUtils: { side: 'server', source: 'README: "Clients do not need to install the mod"' },
   DebugHudBackport: { side: 'client', source: 'README (private repo): "A client-only Fabric mod"' },
   DimensionStructureVariants: {
     side: 'server',
@@ -48,7 +44,6 @@ export const projectSides: Record<string, ReviewedSide> = {
     source: 'README: "a library for rendering Heads-Up Display (HUD) elements"; client-only initialisation',
   },
   IceSkates: { side: 'both', source: 'README: "Install the matching loader variant on both the client and server"' },
-  LegacyMinecraftModTemplate: { side: null, source: 'README: a mod template, not installed in a game' },
   MagicCarpet: { side: 'both', source: 'README: "Install it on both the client and server"' },
   ModernMinecraftModTemplate: { side: null, source: 'README: a mod template, not installed in a game' },
   ProceduralDungeon: {
@@ -59,6 +54,10 @@ export const projectSides: Record<string, ReviewedSide> = {
   SimpleTPA: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
   SimpleTwitchChat: { side: 'client', source: 'README: "it is client-only on both loaders"' },
   SpawnCommands: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
+  SmartTrades: {
+    side: 'server',
+    source: 'README: "improves villager trading without requiring modded clients"',
+  },
   SparringBots: { side: 'server', source: 'README (private repo): "Clients do not need the mod"' },
   Telekinesis: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
   TextureAtlasGenerator: { side: 'client', source: 'README: "A client-side Fabric and NeoForge mod"' },

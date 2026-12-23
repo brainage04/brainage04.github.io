@@ -195,8 +195,16 @@ export function isCataloguedRepository(repository) {
   return !repository.disabled && !repository.private && repository.visibility === 'public';
 }
 
+/** The names a repo had in earlier catalogues, matched by GitHub's repo id, which a rename keeps. */
+export function formerNamesOf(repository, previousProjects) {
+  const previous = previousProjects.find(({ id }) => id === repository.id);
+  if (!previous) return [];
+  return [...new Set([...(previous.formerNames ?? []), previous.name])].filter((name) => name !== repository.name);
+}
+
 export function projectFromRepository({
   repository,
+  formerNames = [],
   entry,
   languages,
   icon,
@@ -207,18 +215,23 @@ export function projectFromRepository({
   featured,
 }) {
   const name = repository.name;
+  const names = [name, ...formerNames];
+  const overrideName = names.find((candidate) => Object.hasOwn(categoryOverrides, candidate));
+  const featuredName = names.find((candidate) => Object.hasOwn(featured, candidate));
 
   return {
+    id: repository.id,
     name,
+    ...(formerNames.length ? { formerNames } : {}),
     url: repository.html_url,
     description: repository.description ?? '',
     ...(icon ? { icon: icon.url, ...(icon.pixelated ? { iconPixelated: true } : {}) } : {}),
     languages: languageBreakdown(languages, repository.language),
-    category: categoryOverrides[name] ?? entry.category,
+    category: overrideName ? categoryOverrides[overrideName] : entry.category,
     ...(loaders.length ? { loaders } : {}),
     ...(side ? { side } : {}),
     ...(versions.length ? { versions } : {}),
-    ...(Object.hasOwn(featured, name) ? { featured: featured[name] } : {}),
+    ...(featuredName ? { featured: featured[featuredName] } : {}),
   };
 }
 

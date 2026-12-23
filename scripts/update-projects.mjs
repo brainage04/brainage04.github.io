@@ -3,12 +3,14 @@ import { URL, fileURLToPath } from 'node:url';
 import process from 'node:process';
 import prettier from 'prettier';
 import { writeFile } from 'node:fs/promises';
+import { generatedProjects as previousProjects } from '../src/data/projects.generated.ts';
 import { categoryOverrides, excludedRepositories, featuredOrder, githubOwner, starLists } from './project-config.mjs';
 import {
   collectRepositoryEntries,
   detectMinecraftVersions,
   detectModLoaders,
   detectModSide,
+  formerNamesOf,
   isCataloguedRepository,
   nextPagePath,
   pixelArtMaxWidth,
@@ -158,6 +160,7 @@ async function buildProjects() {
     generated.push(
       projectFromRepository({
         repository,
+        formerNames: formerNamesOf(repository, previousProjects),
         entry,
         languages,
         icon,

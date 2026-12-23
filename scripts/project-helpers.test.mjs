@@ -5,6 +5,7 @@ import {
   detectMinecraftVersions,
   detectModLoaders,
   detectModSide,
+  formerNamesOf,
   isCataloguedRepository,
   languageBreakdown,
   metadataSide,
@@ -99,6 +100,7 @@ describe('project catalogue helpers', () => {
     expect(
       projectFromRepository({
         repository: {
+          id: 1,
           name: 'BrainageHUD',
           html_url: 'https://github.com/brainage04/BrainageHUD',
           description: null,
@@ -112,6 +114,7 @@ describe('project catalogue helpers', () => {
         featured: { BrainageHUD: 2 },
       }),
     ).toEqual({
+      id: 1,
       name: 'BrainageHUD',
       url: 'https://github.com/brainage04/BrainageHUD',
       description: '',
@@ -122,6 +125,31 @@ describe('project catalogue helpers', () => {
       loaders: ['Fabric', 'NeoForge'],
       featured: 2,
     });
+  });
+
+  it('keeps the settings of a repository renamed since the last sync, and across later syncs', () => {
+    const sync = (name, previous) => {
+      const repository = { id: 7, name, html_url: `https://github.com/brainage04/${name}`, language: null };
+      return projectFromRepository({
+        repository,
+        formerNames: formerNamesOf(repository, previous),
+        entry: { category: 'small-minecraft-mods' },
+        languages: {},
+        categoryOverrides: { First: 'large-minecraft-mods' },
+        featured: { First: 1 },
+      });
+    };
+    const kept = { category: 'large-minecraft-mods', featured: 1 };
+
+    const first = sync('First', []);
+    expect(first).toMatchObject(kept);
+    expect(first).not.toHaveProperty('formerNames');
+
+    const second = sync('Second', [first]);
+    expect(second).toMatchObject({ ...kept, name: 'Second', formerNames: ['First'] });
+    expect(sync('Second', [second])).toEqual(second);
+    expect(sync('Third', [second])).toMatchObject({ ...kept, formerNames: ['First', 'Second'] });
+    expect(sync('First', [second])).toMatchObject({ ...kept, name: 'First', formerNames: ['Second'] });
   });
 
   it('prefers the docs/icon master, then the in-jar mod icon', () => {

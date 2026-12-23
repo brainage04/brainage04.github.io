@@ -1,5 +1,12 @@
 import type { PriceKind } from '../lib/currency';
-import { projectCategories, projectSizes, type Project, type ProjectSize, type ProjectType } from './projects';
+import {
+  projectCategories,
+  projectNames,
+  projectSizes,
+  type Project,
+  type ProjectSize,
+  type ProjectType,
+} from './projects';
 
 export type CommissionRate = {
   name: string;
@@ -100,7 +107,7 @@ const portfolioEntries: PortfolioEntry[] = [
   { name: 'MagicCarpet', type: 'Mod' },
   { name: 'IceSkates', type: 'Mod' },
   { name: 'AcceleratedDamage', type: 'Mod' },
-  { name: 'BetterVillagerTrades', type: 'Mod' },
+  { name: 'SmartTrades', type: 'Mod' },
   { name: 'DimensionStructureVariants', type: 'Mod' },
   { name: 'FloodedEnd', type: 'Mod' },
   { name: 'Telekinesis', type: 'Mod' },
@@ -121,7 +128,9 @@ export type PortfolioItem = Project & { size: ProjectSize; type: ProjectType };
  */
 export function commissionPortfolio(catalogue: readonly Project[], entries = portfolioEntries): PortfolioItem[] {
   const items: PortfolioItem[] = entries.map((entry) => {
-    const project = catalogue.find((item) => item.name === entry.name);
+    const project =
+      catalogue.find((item) => item.name === entry.name) ??
+      catalogue.find((item) => projectNames(item).includes(entry.name));
     if (!project) throw new Error(`Commission portfolio project not found in the catalogue: ${entry.name}`);
     const size = projectCategories[project.category].size;
     if (!size) throw new Error(`Commission portfolio project ${entry.name} is not in a sized mod category`);
@@ -135,5 +144,7 @@ const featuredSmallProjects = ['MagicCarpet', 'IceSkates', 'AcceleratedDamage'];
 
 /** The home page's featured projects: every Large portfolio project, then the featured Small ones, in portfolio order. */
 export function featuredPortfolio(portfolio: readonly PortfolioItem[]): PortfolioItem[] {
-  return portfolio.filter(({ name, size }) => size === 'Large' || featuredSmallProjects.includes(name));
+  return portfolio.filter(
+    (item) => item.size === 'Large' || projectNames(item).some((name) => featuredSmallProjects.includes(name)),
+  );
 }

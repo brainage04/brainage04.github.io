@@ -17,7 +17,6 @@ export const categoryOverrides = {
   BrainageMinigames: 'large-minecraft-mods',
   FortniteInMinecraft: 'large-minecraft-mods',
   ProceduralDungeon: 'large-minecraft-mods',
-  LegacyMinecraftModTemplate: 'templates-starters',
   ModernMinecraftModTemplate: 'templates-starters',
   BrainageLib: 'minecraft-dev-tools',
   MinecraftModConventions: 'minecraft-dev-tools',

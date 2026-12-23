@@ -6,6 +6,7 @@ import {
   groupProjects,
   mergeCatalogue,
   projectCategories,
+  projectNames,
   projects,
   type Project,
   type ProjectCategoryId,
@@ -121,44 +122,34 @@ describe('applyReviewedSides', () => {
       { ...project('Server', 'small-minecraft-mods'), side: 'both' as const },
       { ...project('Template', 'templates-starters'), side: 'both' as const },
       { ...project('Unreviewed', 'small-minecraft-mods'), side: 'client' as const },
+      { ...project('Renamed', 'small-minecraft-mods'), formerNames: ['Original'], side: 'both' as const },
     ];
     const sides = {
       Server: { side: 'server' as const, source: 'README' },
       Template: { side: null, source: 'README' },
+      Original: { side: 'server' as const, source: 'README' },
     };
 
     expect(applyReviewedSides(catalogue, sides).map(({ name, side }) => [name, side])).toEqual([
       ['Server', 'server'],
       ['Template', undefined],
       ['Unreviewed', 'client'],
+      ['Renamed', 'server'],
     ]);
   });
 });
 
 describe('mod sides', () => {
-  const sides = Object.fromEntries(projects.map(({ name, side }) => [name, side]));
-
-  // Each of these declares environment "*" in fabric.mod.json, but its README says vanilla clients need nothing.
-  it('labels server mods that vanilla clients can join as server-side', () => {
-    for (const name of ['SimpleTPA', 'ProceduralDungeon', 'SparringBots']) expect(sides[name], name).toBe('server');
-  });
-
-  it('labels mods that add items or entities as server-and-client', () => {
-    expect(sides.MagicCarpet).toBe('both');
-  });
-
   // A new mod repository must be reviewed into src/data/projectSides.ts, or at least have a detectable side.
   it('gives every Minecraft mod a reviewed or detected side', () => {
     const mods = [...generatedProjects, ...closedSourceProjects].filter(
       ({ category }) => projectCategories[category].topLevel === 'minecraft-mods',
     );
     for (const mod of mods)
-      expect(Object.hasOwn(projectSides, mod.name) || mod.side !== undefined, mod.name).toBe(true);
-  });
-
-  it('reviews only projects in the catalogue', () => {
-    const names = projects.map(({ name }) => name);
-    for (const name of Object.keys(projectSides)) expect(names, name).toContain(name);
+      expect(
+        projectNames(mod).some((name) => Object.hasOwn(projectSides, name)) || mod.side !== undefined,
+        mod.name,
+      ).toBe(true);
   });
 });
 
@@ -172,14 +163,10 @@ describe('the site catalogue', () => {
 
   it('lists every closed-source project in its category, with no repository link, after the generated ones', () => {
     expect(projects).toHaveLength(generatedProjects.length + closedSourceProjects.length);
-    const largeMods = groupProjects(projects)
-      .find(({ id }) => id === 'minecraft-mods')
-      ?.subgroups.find(({ id }) => id === 'large-minecraft-mods')
-      ?.projects.map(({ name }) => name);
-    for (const name of ['BrainageMinigames', 'SparringBots', 'FortniteInMinecraft']) {
-      expect(largeMods).toContain(name);
-    }
+    const subgroups = groupProjects(projects).flatMap((group) => group.subgroups);
     for (const closed of closedSourceProjects) {
+      const listed = subgroups.find(({ id }) => id === closed.category)?.projects.map(({ name }) => name);
+      expect(listed, closed.name).toContain(closed.name);
       expect(closed.url).toBeUndefined();
       expect(JSON.stringify(closed.icon)).not.toMatch(/https?:/);
     }

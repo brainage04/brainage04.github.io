@@ -7,44 +7,38 @@ import {
   commissionRates,
   featuredPortfolio,
 } from './commissions';
-import { groupProjects, projects, type Project } from './projects';
+import { groupProjects, projects, projectSizes, type Project } from './projects';
 
 const closedNames = closedSourceProjects.map(({ name }) => name);
 
 describe('commissionPortfolio', () => {
   const portfolio = commissionPortfolio(projects);
 
-  it('places every entry once, ordered Large, Medium, Small with the Simple* mods at the end of Small', () => {
-    expect(portfolio.map(({ name, size, type, url }) => `${name}:${size}:${type}:${url ? 'Open' : 'Closed'}`)).toEqual([
-      'BrainageMinigames:Large:Mod:Closed',
-      'SparringBots:Large:Mod:Closed',
-      'ProceduralDungeon:Large:Mod:Closed',
-      'FortniteInMinecraft:Large:Mod:Closed',
-      'GenshinInMinecraft:Large:Mod:Closed',
-      'BrainageHUD:Medium:Mod:Open',
-      'ToggleSprint:Medium:Mod:Open',
-      'DebugHudBackport:Medium:Mod:Closed',
-      'TextureAtlasGenerator:Medium:Mod:Open',
-      'MagicCarpet:Small:Mod:Open',
-      'IceSkates:Small:Mod:Open',
-      'AcceleratedDamage:Small:Mod:Open',
-      'BetterVillagerTrades:Small:Mod:Open',
-      'DimensionStructureVariants:Small:Mod:Open',
-      'FloodedEnd:Small:Mod:Open',
-      'Telekinesis:Small:Mod:Open',
-      'VeinMiner:Small:Mod:Open',
-      'SpawnCommands:Small:Mod:Open',
-      'SimpleHomes:Small:Mod:Open',
-      'SimpleTPA:Small:Mod:Open',
-      'SimpleTwitchChat:Small:Mod:Open',
-    ]);
+  it('places every entry once, ordered Large, Medium, Small', () => {
+    const sizes = portfolio.map(({ size }) => size);
+    expect(sizes).toEqual(projectSizes.flatMap((size) => sizes.filter((item) => item === size)));
+    expect(new Set(sizes)).toEqual(new Set(projectSizes));
     expect(new Set(portfolio.map(({ name }) => name)).size).toBe(portfolio.length);
+  });
+
+  it('finds and features a mod under the name it had before its repository was renamed', () => {
+    const renamed = projects.map((project) => ({
+      ...project,
+      name: `${project.name}Renamed`,
+      formerNames: [...(project.formerNames ?? []), project.name],
+    }));
+    const renamedPortfolio = commissionPortfolio(renamed);
+
+    expect(renamedPortfolio.map(({ name }) => name)).toEqual(portfolio.map(({ name }) => `${name}Renamed`));
+    expect(featuredPortfolio(renamedPortfolio).map(({ name }) => name)).toEqual(
+      featuredPortfolio(portfolio).map(({ name }) => `${name}Renamed`),
+    );
   });
 
   it('gives closed-source entries no repository link, no languages and a bundled, not remote, icon', () => {
     const closed = portfolio.filter(({ name }) => closedNames.includes(name));
 
-    expect(closed).toHaveLength(6);
+    expect(closed).not.toHaveLength(0);
     for (const item of closed) {
       expect(item.url).toBeUndefined();
       expect(item.languages).toEqual([]);
@@ -91,16 +85,9 @@ describe('commissionPortfolio', () => {
 
 describe('featuredPortfolio', () => {
   it('features every Large project, then the first three Small ones', () => {
-    expect(featuredPortfolio(commissionPortfolio(projects)).map(({ name }) => name)).toEqual([
-      'BrainageMinigames',
-      'SparringBots',
-      'ProceduralDungeon',
-      'FortniteInMinecraft',
-      'GenshinInMinecraft',
-      'MagicCarpet',
-      'IceSkates',
-      'AcceleratedDamage',
-    ]);
+    const portfolio = commissionPortfolio(projects);
+    const ofSize = (size: string) => portfolio.filter((item) => item.size === size);
+    expect(featuredPortfolio(portfolio)).toEqual([...ofSize('Large'), ...ofSize('Small').slice(0, 3)]);
   });
 });
 

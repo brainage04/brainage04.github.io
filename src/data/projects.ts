@@ -101,7 +101,11 @@ export type ModLoader = (typeof modLoaders)[number];
 export type ModSide = 'client' | 'server' | 'both';
 
 export type Project = {
+  /** GitHub's repo id, which survives a rename. Closed-source projects have none. */
+  id?: number;
   name: string;
+  /** Names the repo had in earlier syncs, so data written under an old name still applies. */
+  formerNames?: string[];
   /** The public GitHub repository. Closed-source projects have none, and their cards show no link. */
   url?: string;
   description: string;
@@ -134,10 +138,17 @@ export function mergeCatalogue(generated: readonly Project[], extra: readonly Pr
   });
 }
 
+/** The project's current name, then its former ones. */
+export function projectNames({ name, formerNames = [] }: Project): string[] {
+  return [name, ...formerNames];
+}
+
 /** Replaces each project's detected side with its reviewed one, when it has one (a null side removes it). */
 export function applyReviewedSides(catalogue: readonly Project[], sides: Record<string, ReviewedSide>): Project[] {
   return catalogue.map((project) => {
-    const reviewed = sides[project.name];
+    const reviewed = projectNames(project)
+      .map((name) => sides[name])
+      .find((side) => side !== undefined);
     return reviewed ? { ...project, side: reviewed.side ?? undefined } : project;
   });
 }
