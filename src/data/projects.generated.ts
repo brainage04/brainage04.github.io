@@ -165,19 +165,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 79.5,
+        percentage: 83.8,
       },
       {
         name: 'TypeScript',
-        percentage: 16.8,
+        percentage: 13.3,
       },
       {
         name: 'HTML',
-        percentage: 3.2,
+        percentage: 2.5,
       },
       {
         name: 'CSS',
-        percentage: 0.5,
+        percentage: 0.4,
       },
     ],
     category: 'browser-extensions',
@@ -573,11 +573,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 71.5,
+        percentage: 71,
       },
       {
         name: 'Python',
-        percentage: 28.4,
+        percentage: 28.9,
       },
       {
         name: 'Shell',
