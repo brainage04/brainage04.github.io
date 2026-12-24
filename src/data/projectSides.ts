@@ -23,12 +23,21 @@ export const projectSides: Record<string, ReviewedSide> = {
     side: 'server',
     source: 'README: "a server-side Fabric and NeoForge library … Vanilla clients do not install it"',
   },
-  BrainageMinigames: { side: 'server', source: 'README (private repo): "Clients do not need to install the mod"' },
+  AsyncProfileLookups: { side: 'server', source: 'README (private repo): "a server-side Fabric and NeoForge mod"' },
+  BrainageCombatCompanion: { side: 'client', source: 'README (private repo): "Install on the client"' },
+  BrainageReconnect: {
+    side: 'server',
+    source: 'README: "Install BrainageReconnect and LimboAPI in the Velocity proxy\'s `plugins/` directory"',
+  },
+  BuildTools: { side: 'client', source: 'README: "a client-side Fabric and NeoForge mod"' },
+  ContainerExport: { side: 'client', source: 'README: "a client-only Fabric and NeoForge mod"' },
   DebugHudBackport: { side: 'client', source: 'README (private repo): "A client-only Fabric mod"' },
   DimensionStructureVariants: {
     side: 'server',
     source: 'README: "vanilla clients can join without installing the mod or a resource pack"',
   },
+  MapComplete: { side: 'client', source: 'README: "a client-only Fabric and NeoForge mod"' },
+  PlaySuggest: { side: 'client', source: 'README: "Nothing is needed on the server for any edition"' },
   MinecraftModConventions: { side: null, source: 'README: Gradle plugins and test helpers, not installed in a game' },
   FloodedEnd: { side: 'server', source: 'README: "Nothing is required on the client"' },
   FortniteInMinecraft: {
@@ -50,10 +59,15 @@ export const projectSides: Record<string, ReviewedSide> = {
     side: 'server',
     source: 'README (private repo): "server-side only … players can join with an unmodded vanilla client"',
   },
+  RoboBuddy: {
+    side: 'both',
+    source: 'Judged from the code: registers an item and a mob, and renders them on the client',
+  },
   SimpleHomes: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
   SimpleTPA: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
   SimpleTwitchChat: { side: 'client', source: 'README: "it is client-only on both loaders"' },
   SpawnCommands: { side: 'server', source: 'README: "Vanilla clients can join without installing the mod"' },
+  SkyportMinigames: { side: 'server', source: 'README (private repo): "Clients do not need to install the mod"' },
   SmartTrades: {
     side: 'server',
     source: 'README: "improves villager trading without requiring modded clients"',

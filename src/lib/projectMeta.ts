@@ -13,6 +13,7 @@ export type ProjectMeta = {
   type?: ProjectType;
   loaders?: readonly ModLoader[];
   side?: ModSide;
+  isUnreleased?: boolean;
 };
 
 const sideLabels: Record<ModSide, string> = {
@@ -25,16 +26,17 @@ const LAST_ITEM = -1;
 
 /**
  * The muted detail line on a project card, e.g. `1.21.1–26.2 | fabric, neoforge | server-side`:
- * the Minecraft version, or the oldest and newest of several, then the loaders and the side. Unknown parts are left
+ * the Minecraft version, or the oldest and newest of several, then the loaders and the side, and `unreleased` for a mod without a release. Unknown parts are left
  * out, and datapacks never list loaders.
  */
-export function formatProjectMeta({ versions = [], type, loaders = [], side }: ProjectMeta): string {
+export function formatProjectMeta({ versions = [], type, loaders = [], side, isUnreleased }: ProjectMeta): string {
   const [first] = versions;
   const last = versions.at(LAST_ITEM);
   return [
     first && last && first !== last ? `${first}–${last}` : (first ?? ''),
     type === 'Datapack' ? '' : loaders.join(', '),
     side ? sideLabels[side] : '',
+    isUnreleased ? 'unreleased' : '',
   ]
     .filter(Boolean)
     .join(' | ')
@@ -53,7 +55,13 @@ export function projectMeta(project: Project & { type?: ProjectType }): string {
     type: project.type ?? topLevelTypes[projectCategories[project.category].topLevel],
     loaders: project.loaders,
     side: project.side,
+    isUnreleased: isMod(project) && project.release === undefined,
   });
+}
+
+/** Whether the project is something players install, not a template or another kind of project. */
+function isMod({ category }: Project): boolean {
+  return category === 'minecraft-dev-tools' || projectCategories[category].size !== undefined;
 }
 
 const siteTitles: Record<string, string> = {

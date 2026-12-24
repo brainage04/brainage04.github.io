@@ -91,7 +91,7 @@ export type ProjectLanguage = {
 };
 
 /** Mod loaders in display order. */
-export const modLoaders = ['Fabric', 'NeoForge', 'Forge'] as const;
+export const modLoaders = ['Fabric', 'NeoForge', 'Forge', 'Velocity'] as const;
 export type ModLoader = (typeof modLoaders)[number];
 
 /**
@@ -118,6 +118,8 @@ export type Project = {
   side?: ModSide;
   /** The Minecraft versions the mod targets, oldest first (detectMinecraftVersions in scripts/project-helpers.mjs). */
   versions?: string[];
+  /** The version of the newest GitHub release. A mod without one is shown as unreleased. */
+  release?: string;
   /** Sorts the project ahead of the rest of the catalogue (from `featuredOrder` in scripts/project-config.mjs). */
   featured?: number;
 };
@@ -125,7 +127,7 @@ export type Project = {
 /**
  * Adds hand-written entries to the generated catalogue, ordered like the generator orders it (featured first, then by
  * name). The sync workflow only rewrites projects.generated.ts, so these entries survive every sync. A name in both
- * fails the build, e.g. when a closed-source repository is made public and starred into a list: remove its entry then.
+ * fails the build, when a closed-source repository is made public: remove its entry then.
  */
 export function mergeCatalogue(generated: readonly Project[], extra: readonly Project[]): Project[] {
   const names = new Set(generated.map(({ name }) => name));

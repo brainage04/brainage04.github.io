@@ -14,7 +14,7 @@ export const categoryOverrides = {
   BrainageHUD: 'medium-minecraft-mods',
   ToggleSprint: 'medium-minecraft-mods',
   TextureAtlasGenerator: 'medium-minecraft-mods',
-  BrainageMinigames: 'large-minecraft-mods',
+  SkyportMinigames: 'large-minecraft-mods',
   FortniteInMinecraft: 'large-minecraft-mods',
   ProceduralDungeon: 'large-minecraft-mods',
   ModernMinecraftModTemplate: 'templates-starters',
@@ -26,11 +26,10 @@ export const categoryOverrides = {
 export const featuredOrder = ['MagicCarpet', 'ProceduralDungeon', 'FortniteInMinecraft'];
 
 /**
- * Repositories intentionally kept off the site, with the reason. The sync skips them when they are starred into a list,
- * and a test (src/data/projects.test.ts) fails if one appears in the catalogue or in closedSourceProjects.ts, so a
- * private mod left out of closedSourceProjects.ts on purpose is listed here rather than forgotten.
+ * Public repositories intentionally kept off the site, with the reason. The sync skips them, /projects.json publishes
+ * them, and a test (src/data/projects.test.ts) fails if one appears in the catalogue or in closedSourceProjects.ts.
+ * This file is public: never name a private repository here.
  */
 export const excludedRepositories = {
   'brainage04/baritone': 'A fork of Baritone, not my own project.',
-  'brainage04/ContainerExport': 'A throwaway client-side dev tool.',
 };

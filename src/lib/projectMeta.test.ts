@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Project } from '../data/projects';
+import type { Project, ProjectCategoryId } from '../data/projects';
 import { formatProjectMeta, projectMeta, titleSegments } from './projectMeta';
 
 describe('formatProjectMeta', () => {
@@ -47,7 +47,7 @@ describe('projectMeta', () => {
   });
 
   it("uses the project's versions, loaders and side, and the category's type unless the project gives one", () => {
-    expect(projectMeta(project({ versions: ['26.2'], loaders: ['Fabric'], side: 'client' }))).toBe(
+    expect(projectMeta(project({ versions: ['26.2'], loaders: ['Fabric'], side: 'client', release: '1.0.0' }))).toBe(
       '26.2 | fabric | client-side',
     );
     expect(projectMeta(project({ category: 'minecraft-datapacks', loaders: ['Fabric'] }))).toBe('');
@@ -55,6 +55,19 @@ describe('projectMeta', () => {
       'fabric',
     );
     expect(projectMeta(project({ category: 'websites' }))).toBe('');
+  });
+});
+
+describe('a mod without a release', () => {
+  it('says so, unlike a released mod, a template or another kind of project', () => {
+    const meta = (category: ProjectCategoryId, release?: string) =>
+      projectMeta({ name: 'Example', description: '', languages: [], category, ...(release ? { release } : {}) });
+    expect(meta('small-minecraft-mods')).toBe('unreleased');
+    expect(meta('minecraft-dev-tools')).toBe('unreleased');
+    expect(meta('small-minecraft-mods', '1.0.0')).toBe('');
+    expect(meta('templates-starters')).toBe('');
+    expect(meta('minecraft-datapacks')).toBe('');
+    expect(meta('websites')).toBe('');
   });
 });
 

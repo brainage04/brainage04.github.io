@@ -21,6 +21,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: '1.1.0',
     featured: 1,
   },
   {
@@ -131,6 +132,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['1.21.11'],
+    release: '1.0.1',
   },
   {
     id: 1457666509,
@@ -300,6 +302,29 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: '3.1.0',
+  },
+  {
+    id: 1506797511,
+    name: 'BrainageReconnect',
+    url: 'https://github.com/brainage04/BrainageReconnect',
+    description: 'Holds players on the proxy while the game server restarts and shows how long it will take',
+    languages: [
+      {
+        name: 'Python',
+        percentage: 50.3,
+      },
+      {
+        name: 'Java',
+        percentage: 48.5,
+      },
+      {
+        name: 'Shell',
+        percentage: 1.2,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Velocity'],
   },
   {
     id: 1308772424,
@@ -326,6 +351,40 @@ export const generatedProjects: Project[] = [
       },
     ],
     category: 'browser-extensions',
+  },
+  {
+    id: 1504594064,
+    name: 'BuildTools',
+    url: 'https://github.com/brainage04/BuildTools',
+    description: 'Copies the coordinates of blocks you click with a wand to the clipboard',
+    icon: 'https://raw.githubusercontent.com/brainage04/BuildTools/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'client',
+    versions: ['26.3'],
+  },
+  {
+    id: 1506761336,
+    name: 'ContainerExport',
+    url: 'https://github.com/brainage04/ContainerExport',
+    description: 'Exports the contents of open containers and hovered items as JSON',
+    icon: 'https://raw.githubusercontent.com/brainage04/ContainerExport/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'client',
+    versions: ['26.3'],
   },
   {
     id: 1307645430,
@@ -516,6 +575,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: '2.0.1',
   },
   {
     id: 1123622323,
@@ -560,6 +620,23 @@ export const generatedProjects: Project[] = [
     category: 'websites',
   },
   {
+    id: 1507101221,
+    name: 'MapComplete',
+    url: 'https://github.com/brainage04/MapComplete',
+    description: 'Tells you when you have received every chunk of a map and when World Downloader has captured them',
+    icon: 'https://raw.githubusercontent.com/brainage04/MapComplete/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'client',
+    versions: ['26.3'],
+  },
+  {
     id: 1290890734,
     name: 'MinecraftModConventions',
     url: 'https://github.com/brainage04/MinecraftModConventions',
@@ -584,6 +661,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['26.3'],
+    release: '3.11.0',
   },
   {
     id: 1109647588,
@@ -605,6 +683,23 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+  },
+  {
+    id: 1507057624,
+    name: 'PlaySuggest',
+    url: 'https://github.com/brainage04/PlaySuggest',
+    description: "Adds autocomplete/suggestions to Hypixel's /play command",
+    icon: 'https://raw.githubusercontent.com/brainage04/PlaySuggest/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge', 'Forge'],
+    side: 'client',
+    versions: ['1.8.9', '26.3'],
   },
   {
     id: 1307645547,
@@ -634,6 +729,27 @@ export const generatedProjects: Project[] = [
       },
     ],
     category: 'discord-bots',
+  },
+  {
+    id: 1505212526,
+    name: 'RoboBuddy',
+    url: 'https://github.com/brainage04/RoboBuddy',
+    description: 'Adds a helpful craftable robot companion that can follow you around',
+    icon: 'https://raw.githubusercontent.com/brainage04/RoboBuddy/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 96.6,
+      },
+      {
+        name: 'Python',
+        percentage: 3.4,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'both',
+    versions: ['26.3'],
   },
   {
     id: 1313978074,
@@ -668,6 +784,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: '1.1.0',
   },
   {
     id: 976449460,

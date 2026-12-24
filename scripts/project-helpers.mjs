@@ -71,6 +71,19 @@ export function detectModLoaders(paths) {
   return modLoaderFiles.filter(([, pattern]) => paths.some((path) => pattern.test(path))).map(([loader]) => loader);
 }
 
+const velocityApiPattern = /com\.velocitypowered:velocity-api\b/u;
+
+/**
+ * The loaders of a repository's release builds, from its paths and its build files (`{ path, text }`). A Velocity plugin
+ * has no metadata file in its tree: the build generates it, so its dependency on the Velocity API tells.
+ */
+export function detectReleaseLoaders(paths, buildFiles) {
+  return [
+    ...detectModLoaders(paths.filter((path) => !nonReleasePath.test(path))),
+    ...(buildFiles.some(({ text }) => velocityApiPattern.test(text)) ? ['Velocity'] : []),
+  ];
+}
+
 // Test, verification and tooling builds (gametest mods, test worlds, showcase stages) declare their own sides, which
 // say nothing about the published mod.
 const nonReleasePath = /(?:^|\/)(?:[^/]*test[^/]*|verify|tools)\//iu;
@@ -195,6 +208,18 @@ export function isCataloguedRepository(repository) {
   return !repository.disabled && !repository.private && repository.visibility === 'public';
 }
 
+/** The owner's own public repositories that no star list names and that are not kept off the site. */
+export function unlistedRepositories(repositories, entries, excludedRepositories) {
+  const listed = new Set(entries.map(({ fullName }) => fullName));
+  return repositories.filter(
+    (repository) =>
+      isCataloguedRepository(repository) &&
+      !repository.fork &&
+      !listed.has(repository.full_name) &&
+      !Object.hasOwn(excludedRepositories, repository.full_name),
+  );
+}
+
 /** The names a repo had in earlier catalogues, matched by GitHub's repo id, which a rename keeps. */
 export function formerNamesOf(repository, previousProjects) {
   const previous = previousProjects.find(({ id }) => id === repository.id);
@@ -211,6 +236,7 @@ export function projectFromRepository({
   loaders = [],
   side,
   versions = [],
+  release,
   categoryOverrides,
   featured,
 }) {
@@ -231,6 +257,7 @@ export function projectFromRepository({
     ...(loaders.length ? { loaders } : {}),
     ...(side ? { side } : {}),
     ...(versions.length ? { versions } : {}),
+    ...(release ? { release } : {}),
     ...(featuredName ? { featured: featured[featuredName] } : {}),
   };
 }

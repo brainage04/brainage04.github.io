@@ -5,6 +5,7 @@ import {
   detectMinecraftVersions,
   detectModLoaders,
   detectModSide,
+  detectReleaseLoaders,
   formerNamesOf,
   isCataloguedRepository,
   languageBreakdown,
@@ -15,6 +16,7 @@ import {
   selectIconPath,
   sideMetadataPaths,
   sortProjects,
+  unlistedRepositories,
   versionMetadataPaths,
 } from './project-helpers.mjs';
 
@@ -175,6 +177,36 @@ describe('project catalogue helpers', () => {
     expect(detectModLoaders(['src/main/resources/mcmod.info'])).toEqual(['Forge']);
     expect(detectModLoaders(['forge/src/main/resources/META-INF/mods.toml'])).toEqual(['Forge']);
     expect(detectModLoaders(['data/pack.mcmeta', 'docs/fabric.mod.json.md'])).toEqual([]);
+  });
+
+  it('recognises a mod by its release builds, and a Velocity plugin by its build file', () => {
+    const plugin = { path: 'build.gradle', text: 'compileOnly("com.velocitypowered:velocity-api:$velocityVersion")' };
+    const app = { path: 'build.gradle', text: 'implementation("androidx.core:core:1.0")' };
+    expect(detectReleaseLoaders(['fabric/src/main/resources/fabric.mod.json'], [app])).toEqual(['Fabric']);
+    expect(detectReleaseLoaders(['build.gradle'], [plugin])).toEqual(['Velocity']);
+    expect(
+      detectReleaseLoaders(['tools/stage/fabric.mod.json', 'src/gametest/resources/fabric.mod.json'], [app]),
+    ).toEqual([]);
+  });
+
+  it('finds public repositories of the owner that no star list names', () => {
+    const repository = (name, overrides = {}) => ({
+      full_name: `brainage04/${name}`,
+      visibility: 'public',
+      ...overrides,
+    });
+    const found = unlistedRepositories(
+      [
+        repository('New'),
+        repository('Starred'),
+        repository('Fork', { fork: true }),
+        repository('KeptOff'),
+        repository('Private', { private: true, visibility: 'private' }),
+      ],
+      [{ fullName: 'brainage04/Starred' }],
+      { 'brainage04/KeptOff': 'A reason.' },
+    );
+    expect(found.map(({ full_name: fullName }) => fullName)).toEqual(['brainage04/New']);
   });
 
   it('reads sides only from release metadata files', () => {

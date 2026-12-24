@@ -173,7 +173,7 @@ describe('the site catalogue', () => {
       const listed = subgroups.find(({ id }) => id === closed.category)?.projects.map(({ name }) => name);
       expect(listed, closed.name).toContain(closed.name);
       expect(closed.url).toBeUndefined();
-      expect(JSON.stringify(closed.icon)).not.toMatch(/https?:/);
+      expect(JSON.stringify(closed.icon ?? '')).not.toMatch(/https?:/);
     }
   });
 

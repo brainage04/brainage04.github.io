@@ -1,4 +1,5 @@
-import brainageMinigamesIcon from '../assets/projects/brainageminigames.png';
+import asyncProfileLookupsIcon from '../assets/projects/asyncprofilelookups.png';
+import skyportMinigamesIcon from '../assets/projects/skyportminigames.png';
 import debugHudBackportIcon from '../assets/projects/debughudbackport.png';
 import fortniteInMinecraftIcon from '../assets/projects/fortniteinminecraft.png';
 import genshinInMinecraftIcon from '../assets/projects/genshininminecraft.png';
@@ -19,14 +20,14 @@ import type { Project } from './projects';
  */
 export const closedSourceProjects: Project[] = [
   {
-    name: 'BrainageMinigames',
+    name: 'SkyportMinigames',
     description: 'Highly configurable minigames and duels such as UHC, Capture the Wool, Bed Wars, SkyWars and more!',
-    icon: brainageMinigamesIcon,
+    icon: skyportMinigamesIcon,
     iconPixelated: true,
     languages: [],
     category: 'large-minecraft-mods',
-    loaders: ['Fabric', 'NeoForge'],
-    versions: ['26.2'],
+    loaders: ['Fabric'],
+    versions: ['26.3'],
   },
   {
     name: 'ProceduralDungeon',
@@ -36,7 +37,7 @@ export const closedSourceProjects: Project[] = [
     languages: [],
     category: 'large-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
-    versions: ['26.2'],
+    versions: ['26.3'],
     // Its place in featuredOrder (scripts/project-config.mjs), which the generator applied while the repository was public.
     featured: 2,
   },
@@ -47,8 +48,8 @@ export const closedSourceProjects: Project[] = [
     icon: sparringBotsIcon,
     languages: [],
     category: 'large-minecraft-mods',
-    loaders: ['Fabric', 'NeoForge'],
-    versions: ['26.2'],
+    loaders: ['Fabric'],
+    versions: ['26.3'],
   },
   {
     name: 'FortniteInMinecraft',
@@ -71,11 +72,28 @@ export const closedSourceProjects: Project[] = [
   },
   {
     name: 'DebugHudBackport',
-    description: "Backports Minecraft's 26.4 debug screen to 1.16.1.",
+    description: "Backports Minecraft's 26.4 F3 debug screen to 1.16.1",
     icon: debugHudBackportIcon,
     languages: [],
     category: 'medium-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['1.16.1'],
+  },
+  {
+    name: 'AsyncProfileLookups',
+    description: 'Resolves uncached player names for /op, /deop, /ban, /pardon and /whitelist off the server thread',
+    icon: asyncProfileLookupsIcon,
+    languages: [],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    versions: ['26.3'],
+  },
+  {
+    name: 'BrainageCombatCompanion',
+    description: 'Shows 1.7 combat animations in Skyport matches that use them',
+    languages: [],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric'],
+    versions: ['26.3'],
   },
 ];

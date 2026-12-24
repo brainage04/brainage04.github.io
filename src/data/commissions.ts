@@ -94,7 +94,7 @@ export const commissionExtrasNote =
 export type PortfolioEntry = { name: string; type: ProjectType };
 
 const portfolioEntries: PortfolioEntry[] = [
-  { name: 'BrainageMinigames', type: 'Mod' },
+  { name: 'SkyportMinigames', type: 'Mod' },
   { name: 'SparringBots', type: 'Mod' },
   { name: 'ProceduralDungeon', type: 'Mod' },
   { name: 'FortniteInMinecraft', type: 'Mod' },

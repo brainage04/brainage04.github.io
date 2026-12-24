@@ -24,7 +24,8 @@ const iconDensities = [ICON_DENSITY_1X, ICON_DENSITY_2X];
 const { project, headingLevel = headingLevels.list, showLanguages = true } = Astro.props;
 const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
-const meta = projectMeta(project);
+/** Lines break between the parts, never inside `client-side` or before a pipe. */
+const meta = projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011');
 const segments = titleSegments(project.name);
 const languages = showLanguages
   ? project.languages.map(({ name, percentage }) => `${name} ${percentage}%`).join(' · ')

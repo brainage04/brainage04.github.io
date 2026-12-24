@@ -8,7 +8,7 @@ import { categoryOverrides, excludedRepositories, featuredOrder, githubOwner, st
 import {
   collectRepositoryEntries,
   detectMinecraftVersions,
-  detectModLoaders,
+  detectReleaseLoaders,
   detectModSide,
   formerNamesOf,
   isCataloguedRepository,
@@ -20,10 +20,15 @@ import {
   sideMetadataPaths,
   versionMetadataPaths,
   sortProjects,
+  unlistedRepositories,
 } from './project-helpers.mjs';
 
+const modList = starLists.find(({ slug }) => slug === 'minecraft-mods');
 const FIRST_FEATURED_RANK = 1;
 const JSON_INDENT = 2;
+const REPOSITORIES_PER_PAGE = 100;
+const FIRST_PAGE = 1;
+const HTTP_NOT_FOUND = 404;
 
 const outputPath = fileURLToPath(new URL('../src/data/projects.generated.ts', import.meta.url));
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
@@ -41,13 +46,18 @@ async function request(url, responseType = 'json') {
   return responseType === 'text' ? response.text() : response.json();
 }
 
+/** File paths on the default branch. */
+async function repositoryTree(repository) {
+  const branch = encodeURIComponent(repository.default_branch);
+  const tree = await request(`https://api.github.com/repos/${repository.full_name}/git/trees/${branch}?recursive=1`);
+  if (tree.truncated) console.warn(`File tree truncated for ${repository.full_name}`);
+  return tree.tree.filter((entry) => entry.type === 'blob').map((entry) => entry.path);
+}
+
 /** File paths on the default branch, or an empty list (with a warning) when the tree cannot be read. */
 async function repositoryPaths(repository) {
   try {
-    const branch = encodeURIComponent(repository.default_branch);
-    const tree = await request(`https://api.github.com/repos/${repository.full_name}/git/trees/${branch}?recursive=1`);
-    if (tree.truncated) console.warn(`File tree truncated for ${repository.full_name}`);
-    return tree.tree.filter((entry) => entry.type === 'blob').map((entry) => entry.path);
+    return await repositoryTree(repository);
   } catch (error) {
     console.warn(`No file tree loaded for ${repository.full_name}: ${error.message}`);
     return [];
@@ -63,6 +73,46 @@ function rawUrl(repository, path) {
 /** The files at `paths` on the default branch, as `{ path, text }`. */
 async function repositoryFiles(repository, paths) {
   return Promise.all(paths.map(async (path) => ({ path, text: await request(rawUrl(repository, path), 'text') })));
+}
+
+async function repositoryLoaders(repository, paths) {
+  return detectReleaseLoaders(paths, await repositoryFiles(repository, versionMetadataPaths(paths)));
+}
+
+/** The version of the newest full GitHub release, or undefined when the mod has none. */
+async function repositoryRelease(repository) {
+  const url = `https://api.github.com/repos/${repository.full_name}/releases/latest`;
+  const response = await fetch(url, { headers });
+  if (response.status === HTTP_NOT_FOUND) return undefined;
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${url}`);
+  const { tag_name: tag } = await response.json();
+  return tag.replace(/^v(?=\d)/u, '');
+}
+
+async function ownedRepositories() {
+  const repositories = [];
+  for (let page = FIRST_PAGE; ; page++) {
+    const batch = await request(
+      `https://api.github.com/users/${githubOwner}/repos?type=owner&per_page=${REPOSITORIES_PER_PAGE}&page=${page}`,
+    );
+    repositories.push(...batch);
+    if (batch.length < REPOSITORIES_PER_PAGE) return repositories;
+  }
+}
+
+/**
+ * The owner's public mods that nobody starred into a list. A repository that cannot be read fails the sync, because
+ * skipping it would take the mod off the site.
+ */
+async function unlistedMods(entries) {
+  const mods = [];
+  for (const repository of unlistedRepositories(await ownedRepositories(), entries, excludedRepositories)) {
+    // An empty repository has no tree to read.
+    if (!repository.size) continue;
+    const loaders = await repositoryLoaders(repository, await repositoryTree(repository));
+    if (loaders.length) mods.push({ ...modList, fullName: repository.full_name });
+  }
+  return mods;
 }
 
 /** The side a mod runs on, from its release metadata files, or undefined (with a warning) when one cannot be read. */
@@ -122,7 +172,8 @@ async function buildProjects() {
     listPages.push({ ...list, html: pages.join('\n') });
   }
 
-  const projects = collectRepositoryEntries(listPages, excludedRepositories);
+  const starred = collectRepositoryEntries(listPages, excludedRepositories);
+  const projects = [...starred, ...(await unlistedMods(starred))];
 
   const featured = Object.fromEntries(featuredOrder.map((name, index) => [name, index + FIRST_FEATURED_RANK]));
   const generated = [];
@@ -151,8 +202,8 @@ async function buildProjects() {
     if (!repository.description) {
       console.warn(`Using an empty description for ${entry.fullName}: no GitHub repository description`);
     }
-    // Only the Minecraft mods list has icons, mod loaders, sides and versions to read from the repository's files.
-    const paths = entry.slug === 'minecraft-mods' ? await repositoryPaths(repository) : [];
+    // Only Minecraft mods have icons, mod loaders, sides, versions and releases to read.
+    const paths = entry.slug === modList.slug ? await repositoryPaths(repository) : [];
     const icon = await repositoryIcon(repository, paths);
     const side = await repositorySide(repository, paths);
     const versions = await repositoryVersions(repository, paths);
@@ -164,9 +215,10 @@ async function buildProjects() {
         entry,
         languages,
         icon,
-        loaders: detectModLoaders(paths),
+        loaders: await repositoryLoaders(repository, paths),
         side,
         versions,
+        release: entry.slug === modList.slug ? await repositoryRelease(repository) : undefined,
         categoryOverrides,
         featured,
       }),
