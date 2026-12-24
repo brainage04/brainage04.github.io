@@ -6,7 +6,7 @@ export type CatalogueIndex = {
   excluded: { repo: string; reason: string }[];
 };
 
-/** A project is named after its repository, whether or not that is public. `excluded` maps `owner/name` to a reason. */
+/** A project is named after its repo, whether or not that is public. `excluded` maps `owner/name` to a reason. */
 export function catalogueIndex(
   projects: readonly Project[],
   excluded: Readonly<Record<string, string>>,

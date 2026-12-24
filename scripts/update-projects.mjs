@@ -101,13 +101,13 @@ async function ownedRepositories() {
 }
 
 /**
- * The owner's public mods that nobody starred into a list. A repository that cannot be read fails the sync, because
+ * The owner's public mods that nobody starred into a list. A repo that cannot be read fails the sync, because
  * skipping it would take the mod off the site.
  */
 async function unlistedMods(entries) {
   const mods = [];
   for (const repository of unlistedRepositories(await ownedRepositories(), entries, excludedRepositories)) {
-    // An empty repository has no tree to read.
+    // An empty repo has no tree to read.
     if (!repository.size) continue;
     const loaders = await repositoryLoaders(repository, await repositoryTree(repository));
     if (loaders.length) mods.push({ ...modList, fullName: repository.full_name });

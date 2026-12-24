@@ -77,6 +77,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
    */
   .project-card {
     --icon-size: 192px;
+    --icon-inset: 0.75rem;
     --description-lines: 6;
     min-width: 0;
     height: calc(var(--icon-size) + 2px);
@@ -136,9 +137,10 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     --visual-accent: light-dark(#6e3a7c, #b78ac2);
   }
 
+  /* Many icons are drawn up to the edge of their file, so without an inset they look cut off. */
   .project-visual img {
-    width: var(--icon-size);
-    height: var(--icon-size);
+    width: calc(var(--icon-size) - 2 * var(--icon-inset));
+    height: calc(var(--icon-size) - 2 * var(--icon-inset));
     display: block;
     object-fit: contain;
   }

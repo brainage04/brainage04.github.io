@@ -42,6 +42,24 @@ const out = 'verify-proof/';
     await page.getByRole('link', { name: 'View the full catalogue' }).click();
     await page.waitForURL('**/projects/');
     await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor();
+    await page.locator('#minecraft-mods summary').click();
+    const icons = page.locator('#minecraft-mods .project-visual img');
+    for (const icon of await icons.all()) {
+      await icon.scrollIntoViewIfNeeded();
+      await icon.evaluate(img => img.decode());
+    }
+    const cropped = await icons.evaluateAll(images => images.filter(img => {
+      const picture = img.getBoundingClientRect();
+      const box = img.closest('.project-visual').getBoundingClientRect();
+      const isWhole = getComputedStyle(img).objectFit === 'contain' && img.naturalWidth > 0;
+      const isInside = picture.left > box.left && picture.top > box.top &&
+        picture.right < box.right - 1 && picture.bottom < box.bottom;
+      return !isWhole || !isInside;
+    }).map(img => img.closest('.project-card').querySelector('.project-title').textContent.trim()));
+    assert.deepEqual(cropped, [], 'icons that are cut off or touch the edge of their box');
+    console.log('Whole icons:', await icons.count());
+    await proof('mods');
+    await page.locator('#minecraft-mods summary').click();
     const summary = page.locator('summary').filter({ hasText: 'Discord' });
     const group = page.locator('details').filter({ has: summary });
     assert.equal(await group.getAttribute('open'), null);

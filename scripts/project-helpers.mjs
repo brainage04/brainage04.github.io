@@ -74,7 +74,7 @@ export function detectModLoaders(paths) {
 const velocityApiPattern = /com\.velocitypowered:velocity-api\b/u;
 
 /**
- * The loaders of a repository's release builds, from its paths and its build files (`{ path, text }`). A Velocity plugin
+ * The loaders of a repo's release builds, from its paths and its build files (`{ path, text }`). A Velocity plugin
  * has no metadata file in its tree: the build generates it, so its dependency on the Velocity API tells.
  */
 export function detectReleaseLoaders(paths, buildFiles) {
@@ -208,7 +208,7 @@ export function isCataloguedRepository(repository) {
   return !repository.disabled && !repository.private && repository.visibility === 'public';
 }
 
-/** The owner's own public repositories that no star list names and that are not kept off the site. */
+/** The owner's own public repos that no star list names and that are not kept off the site. */
 export function unlistedRepositories(repositories, entries, excludedRepositories) {
   const listed = new Set(entries.map(({ fullName }) => fullName));
   return repositories.filter(

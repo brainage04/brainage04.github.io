@@ -26,9 +26,9 @@ export const categoryOverrides = {
 export const featuredOrder = ['MagicCarpet', 'ProceduralDungeon', 'FortniteInMinecraft'];
 
 /**
- * Public repositories intentionally kept off the site, with the reason. The sync skips them, /projects.json publishes
+ * Public repos intentionally kept off the site, with the reason. The sync skips them, /projects.json publishes
  * them, and a test (src/data/projects.test.ts) fails if one appears in the catalogue or in closedSourceProjects.ts.
- * This file is public: never name a private repository here.
+ * This file is public: never name a private repo here.
  */
 export const excludedRepositories = {
   'brainage04/baritone': 'A fork of Baritone, not my own project.',

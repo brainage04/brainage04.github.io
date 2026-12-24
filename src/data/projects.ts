@@ -127,7 +127,7 @@ export type Project = {
 /**
  * Adds hand-written entries to the generated catalogue, ordered like the generator orders it (featured first, then by
  * name). The sync workflow only rewrites projects.generated.ts, so these entries survive every sync. A name in both
- * fails the build, when a closed-source repository is made public: remove its entry then.
+ * fails the build, when a closed-source repo is made public: remove its entry then.
  */
 export function mergeCatalogue(generated: readonly Project[], extra: readonly Project[]): Project[] {
   const names = new Set(generated.map(({ name }) => name));
