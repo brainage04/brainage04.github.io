@@ -1,13 +1,13 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import { Image } from 'astro:assets';
 import { projectCategories, type Project, type ProjectType } from '../data/projects';
 import { headingLevels, type HeadingLevel } from '../lib/headingLevels';
 import { resolveProjectIcon } from '../lib/projectIcon';
-import { joinLastFacts, projectMeta, titleSegments } from '../lib/projectMeta';
+import { projectMeta, titleSegments } from '../lib/projectMeta';
 
 const ICON_DENSITY_1X = 1;
 const ICON_DENSITY_2X = 2;
-const FIRST_SEGMENT = 0;
 
 export interface Props {
   /** Portfolio items carry their type; other projects take it from their category. */
@@ -25,8 +25,8 @@ const { project, headingLevel = headingLevels.list, showLanguages = true } = Ast
 const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
 /** Lines break between the parts, never inside `client-side` or before a pipe. */
-const meta = joinLastFacts(projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011'));
-const segments = titleSegments(project.name);
+const meta = projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011');
+const [title = '', ...humps] = titleSegments(project.name);
 const languages = showLanguages
   ? project.languages.map(({ name, percentage }) => `${name} ${percentage}%`).join(' · ')
   : '';
@@ -51,13 +51,19 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     <Heading class="project-title">
       {project.url ? (
         <a class="tap-link" href={project.url}>
-          {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
+          {humps.length ? [title, ...humps.map((hump) => [<wbr />, hump])] : <LastWords text={title} />}
         </a>
+      ) : humps.length ? (
+        [title, ...humps.map((hump) => [<wbr />, hump])]
       ) : (
-        segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))
+        <LastWords text={title} />
       )}
     </Heading>
-    {meta && <p class="project-meta">{meta}</p>}
+    {meta && (
+      <p class="project-meta">
+        <LastWords text={meta} />
+      </p>
+    )}
     {project.description && <p class="project-description">{project.description.replace(/ (?=\S+$)/, '\u00a0')}</p>}
     {languages && (
       <p class="project-languages">

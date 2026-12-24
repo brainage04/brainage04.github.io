@@ -10,7 +10,7 @@ A lot has happened since my last blog (which was over 6 months ago now):
 2. Continued work on my Minecraft mods (existing ones such as BrainageHUD and new ones too)
 3. Finally (FINALLY) ported my rendering code from BrainageHUD into a library for use in other mods (HudRendererLib)
 
-University is quite boring but I'm doing well - I got a perfect score on my first assignment in my DSA unit!!! (30/30, 15 from the autograder and 15 from the report). I'm pretty sure I haven't gotten a perfect score on any assignments since my first semester. Was a welcome surprise.
+University is quite boring but I'm doing well - I got a perfect score on my first assignment in my DSA unit!!! (30/30, 15 from the autograder and 15 from the report). I'm pretty sure I haven't gotten a perfect score on any assignments since my first semester. Was a welcome&nbsp;surprise.
 
 I have another list of things I want to do:
 
