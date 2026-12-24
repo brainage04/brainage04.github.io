@@ -23,7 +23,7 @@ export const projectSides: Record<string, ReviewedSide> = {
     side: 'server',
     source: 'README: "a server-side Fabric and NeoForge library … Vanilla clients do not install it"',
   },
-  AsyncProfileLookups: { side: 'server', source: 'README (private repo): "a server-side Fabric and NeoForge mod"' },
+  AsyncProfileLookups: { side: 'server', source: 'README: "a server-side Fabric and NeoForge mod"' },
   BrainageCombatCompanion: { side: 'client', source: 'README (private repo): "Install on the client"' },
   BrainageReconnect: {
     side: 'server',

@@ -112,6 +112,24 @@ export const generatedProjects: Project[] = [
     category: 'websites',
   },
   {
+    id: 1509839648,
+    name: 'AsyncProfileLookups',
+    url: 'https://github.com/brainage04/AsyncProfileLookups',
+    description: 'Resolves uncached player names for /op, /deop, /ban, /pardon and /whitelist off the server thread',
+    icon: 'https://raw.githubusercontent.com/brainage04/AsyncProfileLookups/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'both',
+    versions: ['26.3'],
+    release: null,
+  },
+  {
     id: 1449331059,
     name: 'AutoSleep',
     url: 'https://github.com/brainage04/AutoSleep',
