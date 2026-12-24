@@ -40,6 +40,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1313691558,
@@ -61,6 +62,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['1.21.1', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1.2', '26.2', '26.3'],
+    release: null,
   },
   {
     id: 1046650758,
@@ -78,6 +80,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1293350189,
@@ -284,6 +287,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1309693164,
@@ -325,6 +329,7 @@ export const generatedProjects: Project[] = [
     ],
     category: 'small-minecraft-mods',
     loaders: ['Velocity'],
+    release: null,
   },
   {
     id: 1308772424,
@@ -368,6 +373,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1506761336,
@@ -385,6 +391,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1307645430,
@@ -470,6 +477,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1307728065,
@@ -508,6 +516,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1230781331,
@@ -593,6 +602,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1308403305,
@@ -635,6 +645,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1290890734,
@@ -683,6 +694,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1507057624,
@@ -700,6 +712,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge', 'Forge'],
     side: 'client',
     versions: ['1.8.9', '26.3'],
+    release: null,
   },
   {
     id: 1307645547,
@@ -750,6 +763,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1313978074,
@@ -767,6 +781,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1131053109,
@@ -802,6 +817,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 971752532,
@@ -819,6 +835,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1307645174,
@@ -861,6 +878,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1308917686,
@@ -878,6 +896,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1029438552,
@@ -895,6 +914,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 703531886,
@@ -915,6 +935,7 @@ export const generatedProjects: Project[] = [
     category: 'medium-minecraft-mods',
     loaders: ['Forge'],
     versions: ['1.8.9'],
+    release: null,
   },
   {
     id: 1156732947,
@@ -932,6 +953,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
+    release: null,
   },
   {
     id: 1286217661,

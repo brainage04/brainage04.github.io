@@ -46,18 +46,21 @@ async function request(url, responseType = 'json') {
   return responseType === 'text' ? response.text() : response.json();
 }
 
-/** File paths on the default branch. */
+/** The files of the default branch, as `{ paths, truncated }`. GitHub cuts off the list of a very large repo. */
 async function repositoryTree(repository) {
   const branch = encodeURIComponent(repository.default_branch);
-  const tree = await request(`https://api.github.com/repos/${repository.full_name}/git/trees/${branch}?recursive=1`);
-  if (tree.truncated) console.warn(`File tree truncated for ${repository.full_name}`);
-  return tree.tree.filter((entry) => entry.type === 'blob').map((entry) => entry.path);
+  const { tree, truncated } = await request(
+    `https://api.github.com/repos/${repository.full_name}/git/trees/${branch}?recursive=1`,
+  );
+  return { paths: tree.filter((entry) => entry.type === 'blob').map((entry) => entry.path), truncated };
 }
 
 /** File paths on the default branch, or an empty list (with a warning) when the tree cannot be read. */
 async function repositoryPaths(repository) {
   try {
-    return await repositoryTree(repository);
+    const { paths, truncated } = await repositoryTree(repository);
+    if (truncated) console.warn(`File tree truncated for ${repository.full_name}`);
+    return paths;
   } catch (error) {
     console.warn(`No file tree loaded for ${repository.full_name}: ${error.message}`);
     return [];
@@ -75,15 +78,11 @@ async function repositoryFiles(repository, paths) {
   return Promise.all(paths.map(async (path) => ({ path, text: await request(rawUrl(repository, path), 'text') })));
 }
 
-async function repositoryLoaders(repository, paths) {
-  return detectReleaseLoaders(paths, await repositoryFiles(repository, versionMetadataPaths(paths)));
-}
-
-/** The version of the newest full GitHub release, or undefined when the mod has none. */
+/** The version of the newest full GitHub release, or null when the mod has none. */
 async function repositoryRelease(repository) {
   const url = `https://api.github.com/repos/${repository.full_name}/releases/latest`;
   const response = await fetch(url, { headers });
-  if (response.status === HTTP_NOT_FOUND) return undefined;
+  if (response.status === HTTP_NOT_FOUND) return null;
   if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${url}`);
   const { tag_name: tag } = await response.json();
   return tag.replace(/^v(?=\d)/u, '');
@@ -109,8 +108,10 @@ async function unlistedMods(entries) {
   for (const repository of unlistedRepositories(await ownedRepositories(), entries, excludedRepositories)) {
     // An empty repo has no tree to read.
     if (!repository.size) continue;
-    const loaders = await repositoryLoaders(repository, await repositoryTree(repository));
-    if (loaders.length) mods.push({ ...modList, fullName: repository.full_name });
+    const { paths, truncated } = await repositoryTree(repository);
+    if (truncated) throw new Error(`Cannot tell whether ${repository.full_name} is a mod: its file tree is truncated`);
+    const buildFiles = await repositoryFiles(repository, versionMetadataPaths(paths));
+    if (detectReleaseLoaders(paths, buildFiles).length) mods.push({ ...modList, fullName: repository.full_name });
   }
   return mods;
 }
@@ -125,12 +126,12 @@ async function repositorySide(repository, paths) {
   }
 }
 
-/** The Minecraft versions a mod targets, from its build files, or none (with a warning) when one cannot be read. */
-async function repositoryVersions(repository, paths) {
+/** The build files of a mod's release builds, or none (with a warning) when one cannot be read. */
+async function repositoryBuildFiles(repository, paths) {
   try {
-    return detectMinecraftVersions(await repositoryFiles(repository, versionMetadataPaths(paths)));
+    return await repositoryFiles(repository, versionMetadataPaths(paths));
   } catch (error) {
-    console.warn(`No Minecraft versions detected for ${repository.full_name}: ${error.message}`);
+    console.warn(`No build files loaded for ${repository.full_name}: ${error.message}`);
     return [];
   }
 }
@@ -206,7 +207,7 @@ async function buildProjects() {
     const paths = entry.slug === modList.slug ? await repositoryPaths(repository) : [];
     const icon = await repositoryIcon(repository, paths);
     const side = await repositorySide(repository, paths);
-    const versions = await repositoryVersions(repository, paths);
+    const buildFiles = await repositoryBuildFiles(repository, paths);
 
     generated.push(
       projectFromRepository({
@@ -215,9 +216,9 @@ async function buildProjects() {
         entry,
         languages,
         icon,
-        loaders: await repositoryLoaders(repository, paths),
+        loaders: detectReleaseLoaders(paths, buildFiles),
         side,
-        versions,
+        versions: detectMinecraftVersions(buildFiles),
         release: entry.slug === modList.slug ? await repositoryRelease(repository) : undefined,
         categoryOverrides,
         featured,

@@ -55,7 +55,7 @@ export function projectMeta(project: Project & { type?: ProjectType }): string {
     type: project.type ?? topLevelTypes[projectCategories[project.category].topLevel],
     loaders: project.loaders,
     side: project.side,
-    isUnreleased: isMod(project) && project.release === undefined,
+    isUnreleased: isMod(project) && project.release === null,
   });
 }
 

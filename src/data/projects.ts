@@ -118,8 +118,8 @@ export type Project = {
   side?: ModSide;
   /** The Minecraft versions the mod targets, oldest first (detectMinecraftVersions in scripts/project-helpers.mjs). */
   versions?: string[];
-  /** The version of the newest GitHub release. A mod without one is shown as unreleased. */
-  release?: string;
+  /** The version of the newest GitHub release, null when the mod has none. */
+  release?: string | null;
   /** Sorts the project ahead of the rest of the catalogue (from `featuredOrder` in scripts/project-config.mjs). */
   featured?: number;
 };

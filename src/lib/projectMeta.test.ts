@@ -60,11 +60,12 @@ describe('projectMeta', () => {
 
 describe('a mod without a release', () => {
   it('says so, unlike a released mod, a template or another kind of project', () => {
-    const meta = (category: ProjectCategoryId, release?: string) =>
-      projectMeta({ name: 'Example', description: '', languages: [], category, ...(release ? { release } : {}) });
+    const meta = (category: ProjectCategoryId, release: string | null | undefined = null) =>
+      projectMeta({ name: 'Example', description: '', languages: [], category, release });
     expect(meta('small-minecraft-mods')).toBe('unreleased');
     expect(meta('minecraft-dev-tools')).toBe('unreleased');
     expect(meta('small-minecraft-mods', '1.0.0')).toBe('');
+    expect(projectMeta({ name: 'Unknown', description: '', languages: [], category: 'small-minecraft-mods' })).toBe('');
     expect(meta('templates-starters')).toBe('');
     expect(meta('minecraft-datapacks')).toBe('');
     expect(meta('websites')).toBe('');

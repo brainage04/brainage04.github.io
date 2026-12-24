@@ -28,9 +28,9 @@ Each generated entry keeps its GitHub repo id. When a repo is renamed, the next 
 
 Only public repositories are catalogued, and icons are verified with an anonymous request, so every repository link and `raw.githubusercontent.com` icon works for visitors. A repository made private later disappears at the next sync; until then (or in a stale checkout) its icon fails to load and the card falls back to the category mark it shows without an icon instead of breaking the page.
 
-Closed-source projects live in `src/data/closedSourceProjects.ts` and are merged into the catalogue, so the sync never removes them. Each entry's description must match its private repo's GitHub description. Its loaders and versions are read from the repo's files by the same rules, its side is reviewed in `src/data/projectSides.ts`, and its icon is bundled from `src/assets/projects`. Their card titles are plain text with no repo link. If one is made public, the build fails until its hand-written entry is removed.
+Closed-source projects live in `src/data/closedSourceProjects.ts` and are merged into the catalogue, so the sync never removes them. Each entry's description must match its private repo's GitHub description. Its loaders and versions are read from the repo's files by the same rules, its side is reviewed in `src/data/projectSides.ts`, and its icon is bundled from `src/assets/projects` (a mod without artwork is named in the catalogue test and shows the category mark). Their card titles are plain text with no repo link. If one is made public, the build fails until its hand-written entry is removed.
 
-`/projects.json` lists every project with its repo name and newest released version (`null` without one), and the excluded repos with their reasons, for ModCheckSite. The sync cannot see private repos, so ModCheckSite reports a private mod missing from `closedSourceProjects.ts`.
+`/projects.json` lists every Minecraft project with its repo name and newest released version (`null` without one), and the excluded repos with their reasons, for ModCheckSite. The sync cannot see private repos, so ModCheckSite reports a private mod missing from `closedSourceProjects.ts`.
 
 ## Validation
 

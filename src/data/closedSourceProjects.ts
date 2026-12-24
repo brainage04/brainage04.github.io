@@ -15,6 +15,7 @@ import type { Project } from './projects';
  *   repositories (detectModLoaders and detectMinecraftVersions in scripts/project-helpers.mjs): the mod metadata files
  *   (fabric.mod.json, META-INF/neoforge.mods.toml, META-INF/mods.toml or mcmod.info) and the build files
  *   (gradle.properties `minecraft_version`). Their sides are reviewed in src/data/projectSides.ts.
+ * - `release` is null for a repo without a GitHub release.
  * - The icon is bundled from src/assets/projects, since a private repository's raw URL 404s for visitors.
  * No `url`: the cards show no repository link.
  */
@@ -28,6 +29,7 @@ export const closedSourceProjects: Project[] = [
     category: 'large-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['26.3'],
+    release: null,
   },
   {
     name: 'ProceduralDungeon',
@@ -38,6 +40,7 @@ export const closedSourceProjects: Project[] = [
     category: 'large-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
     versions: ['26.3'],
+    release: null,
     // Its place in featuredOrder (scripts/project-config.mjs), which the generator applied while the repository was public.
     featured: 2,
   },
@@ -50,6 +53,7 @@ export const closedSourceProjects: Project[] = [
     category: 'large-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['26.3'],
+    release: null,
   },
   {
     name: 'FortniteInMinecraft',
@@ -60,6 +64,7 @@ export const closedSourceProjects: Project[] = [
     category: 'large-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
     versions: ['26.2'],
+    release: null,
   },
   {
     name: 'GenshinInMinecraft',
@@ -69,6 +74,7 @@ export const closedSourceProjects: Project[] = [
     category: 'large-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
     versions: ['26.2'],
+    release: null,
   },
   {
     name: 'DebugHudBackport',
@@ -78,6 +84,7 @@ export const closedSourceProjects: Project[] = [
     category: 'medium-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['1.16.1'],
+    release: null,
   },
   {
     name: 'AsyncProfileLookups',
@@ -87,6 +94,7 @@ export const closedSourceProjects: Project[] = [
     category: 'small-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
     versions: ['26.3'],
+    release: null,
   },
   {
     name: 'BrainageCombatCompanion',
@@ -95,5 +103,6 @@ export const closedSourceProjects: Project[] = [
     category: 'small-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['26.3'],
+    release: null,
   },
 ];

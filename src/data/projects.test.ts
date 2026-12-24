@@ -158,6 +158,9 @@ describe('mod sides', () => {
   });
 });
 
+/** Closed-source projects that have no icon yet. Their cards show the category mark. */
+const withoutArtwork = new Set(['BrainageCombatCompanion']);
+
 describe('the site catalogue', () => {
   it('leaves out every intentionally excluded repository', () => {
     const names = new Set([...projects.map(({ name }) => name), ...Object.keys(projectSides)]);
@@ -173,7 +176,8 @@ describe('the site catalogue', () => {
       const listed = subgroups.find(({ id }) => id === closed.category)?.projects.map(({ name }) => name);
       expect(listed, closed.name).toContain(closed.name);
       expect(closed.url).toBeUndefined();
-      expect(JSON.stringify(closed.icon ?? '')).not.toMatch(/https?:/);
+      if (withoutArtwork.has(closed.name)) expect(closed.icon, closed.name).toBeUndefined();
+      else expect(JSON.stringify(closed.icon), closed.name).not.toMatch(/https?:/);
     }
   });
 

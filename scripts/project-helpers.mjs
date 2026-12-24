@@ -257,7 +257,7 @@ export function projectFromRepository({
     ...(loaders.length ? { loaders } : {}),
     ...(side ? { side } : {}),
     ...(versions.length ? { versions } : {}),
-    ...(release ? { release } : {}),
+    ...(release === undefined ? {} : { release }),
     ...(featuredName ? { featured: featured[featuredName] } : {}),
   };
 }
