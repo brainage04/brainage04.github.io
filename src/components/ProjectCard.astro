@@ -172,8 +172,19 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     word-break: normal;
   }
 
+  /* A full-size tap target that takes no room in the card. */
+  @media (pointer: coarse) {
+    .project-title a {
+      --spare: calc((var(--control-height) - 1lh) / 2);
+      display: inline-block;
+      margin-block: calc(-1 * var(--spare));
+      padding-block: var(--spare);
+    }
+  }
+
   .project-meta {
     max-width: none;
+    text-wrap: balance;
     margin: 0;
     color: var(--foreground2);
     font: 700 0.68rem/1.4 var(--font-mono);
@@ -238,6 +249,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
     .project-content {
       container-type: inline-size;
+      justify-content: start;
       padding: var(--card-padding);
     }
 
