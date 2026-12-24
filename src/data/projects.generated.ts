@@ -10,16 +10,16 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 95.3,
+        percentage: 93.8,
       },
       {
         name: 'Python',
-        percentage: 4.7,
+        percentage: 6.2,
       },
     ],
     category: 'small-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
-    side: 'client',
+    side: 'both',
     versions: ['26.3'],
     featured: 1,
   },
@@ -86,23 +86,23 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 35.3,
+        percentage: 37.7,
       },
       {
         name: 'Astro',
-        percentage: 26.7,
+        percentage: 25.6,
       },
       {
         name: 'JavaScript',
-        percentage: 20.1,
+        percentage: 19.7,
       },
       {
         name: 'CSS',
-        percentage: 11.1,
+        percentage: 10.6,
       },
       {
         name: 'Shell',
-        percentage: 6.8,
+        percentage: 6.5,
       },
     ],
     category: 'websites',
@@ -116,15 +116,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 79.6,
+        percentage: 80.2,
       },
       {
         name: 'Python',
-        percentage: 14.7,
+        percentage: 14.3,
       },
       {
         name: 'Shell',
-        percentage: 5.7,
+        percentage: 5.6,
       },
     ],
     category: 'small-minecraft-mods',
@@ -191,19 +191,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 82.5,
+        percentage: 82.7,
       },
       {
         name: 'Astro',
-        percentage: 9.4,
+        percentage: 9.3,
       },
       {
         name: 'CSS',
-        percentage: 6,
+        percentage: 5.9,
       },
       {
         name: 'Shell',
-        percentage: 1.5,
+        percentage: 1.4,
       },
       {
         name: 'JavaScript',
@@ -245,15 +245,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.5,
+        percentage: 50.1,
       },
       {
         name: 'Astro',
-        percentage: 25.2,
+        percentage: 24.7,
       },
       {
         name: 'JavaScript',
-        percentage: 22.5,
+        percentage: 23.4,
       },
       {
         name: 'Shell',
@@ -310,19 +310,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 49.8,
+        percentage: 81.5,
       },
       {
         name: 'HTML',
-        percentage: 22.8,
+        percentage: 8.4,
       },
       {
         name: 'Shell',
-        percentage: 20,
+        percentage: 7.4,
       },
       {
         name: 'CSS',
-        percentage: 7.4,
+        percentage: 2.7,
       },
     ],
     category: 'browser-extensions',
@@ -335,19 +335,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 73,
+        percentage: 75,
       },
       {
         name: 'Astro',
-        percentage: 11.6,
+        percentage: 10.8,
       },
       {
         name: 'JavaScript',
-        percentage: 11.6,
+        percentage: 10.7,
       },
       {
         name: 'CSS',
-        percentage: 3.8,
+        percentage: 3.5,
       },
     ],
     category: 'discord-bots',
@@ -404,11 +404,7 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 97.4,
-      },
-      {
-        name: 'Python',
-        percentage: 2.6,
+        percentage: 100,
       },
     ],
     category: 'small-minecraft-mods',
@@ -424,15 +420,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 72.1,
+        percentage: 74.9,
       },
       {
         name: 'TypeScript',
-        percentage: 27.4,
+        percentage: 24.7,
       },
       {
         name: 'Shell',
-        percentage: 0.5,
+        percentage: 0.4,
       },
     ],
     category: 'discord-bots',
@@ -462,15 +458,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 77.8,
+        percentage: 78.1,
       },
       {
         name: 'Python',
-        percentage: 11,
+        percentage: 10.9,
       },
       {
         name: 'Astro',
-        percentage: 6.1,
+        percentage: 6,
       },
       {
         name: 'CSS',
@@ -535,7 +531,7 @@ export const generatedProjects: Project[] = [
     ],
     category: 'small-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
-    side: 'client',
+    side: 'both',
     versions: ['26.3'],
   },
   {
@@ -573,11 +569,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 71,
+        percentage: 70.5,
       },
       {
         name: 'Python',
-        percentage: 28.9,
+        percentage: 29.4,
       },
       {
         name: 'Shell',
@@ -670,7 +666,7 @@ export const generatedProjects: Project[] = [
     ],
     category: 'small-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
-    side: 'client',
+    side: 'both',
     versions: ['26.3'],
   },
   {
@@ -715,19 +711,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 81.5,
+        percentage: 82.9,
       },
       {
         name: 'Astro',
-        percentage: 8,
+        percentage: 7.3,
       },
       {
         name: 'JavaScript',
-        percentage: 7.9,
+        percentage: 7.3,
       },
       {
         name: 'CSS',
-        percentage: 2.6,
+        percentage: 2.4,
       },
     ],
     category: 'discord-bots',
@@ -817,7 +813,7 @@ export const generatedProjects: Project[] = [
     ],
     category: 'small-minecraft-mods',
     loaders: ['Fabric', 'NeoForge'],
-    side: 'client',
+    side: 'both',
     versions: ['26.3'],
   },
   {
