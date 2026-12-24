@@ -27,5 +27,12 @@
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "//overrides": "svgo 4.1.0 is the newest release and still asks for css-select 6 and css-what 7, which have open advisories. Remove when a svgo release includes https://github.com/svg/svgo/pull/2357.",
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
