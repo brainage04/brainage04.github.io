@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Project, ProjectCategoryId } from '../data/projects';
-import { formatProjectMeta, projectMeta, titleSegments } from './projectMeta';
+import { formatProjectMeta, joinLastFacts, projectMeta, titleSegments } from './projectMeta';
 
 describe('formatProjectMeta', () => {
   it('joins the version, loaders and side with pipes, in lower case', () => {
@@ -69,6 +69,15 @@ describe('a mod without a release', () => {
     expect(meta('templates-starters')).toBe('');
     expect(meta('minecraft-datapacks')).toBe('');
     expect(meta('websites')).toBe('');
+  });
+});
+
+describe('joinLastFacts', () => {
+  it('keeps the last two facts together only where both fit on a phone line', () => {
+    expect(joinLastFacts('26.3\u00a0| fabric\u00a0| client-side')).toBe('26.3\u00a0| fabric\u00a0|\u00a0client-side');
+    expect(joinLastFacts('26.3\u00a0| fabric, neoforge')).toBe('26.3\u00a0| fabric,\u00a0neoforge');
+    const long = 'fabric\u00a0| server-and-client\u00a0| unreleased';
+    expect(joinLastFacts(long)).toBe(long);
   });
 });
 

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { projectCategories, type Project, type ProjectType } from '../data/projects';
 import { headingLevels, type HeadingLevel } from '../lib/headingLevels';
 import { resolveProjectIcon } from '../lib/projectIcon';
-import { projectMeta, titleSegments } from '../lib/projectMeta';
+import { joinLastFacts, projectMeta, titleSegments } from '../lib/projectMeta';
 
 const ICON_DENSITY_1X = 1;
 const ICON_DENSITY_2X = 2;
@@ -25,7 +25,7 @@ const { project, headingLevel = headingLevels.list, showLanguages = true } = Ast
 const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
 /** Lines break between the parts, never inside `client-side` or before a pipe. */
-const meta = projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011');
+const meta = joinLastFacts(projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011'));
 const segments = titleSegments(project.name);
 const languages = showLanguages
   ? project.languages.map(({ name, percentage }) => `${name} ${percentage}%`).join(' · ')
@@ -50,7 +50,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
   <div class="project-content">
     <Heading class="project-title">
       {project.url ? (
-        <a href={project.url}>
+        <a class="tap-link" href={project.url}>
           {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
         </a>
       ) : (
@@ -86,9 +86,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     grid-template-columns: calc(var(--icon-size) + 1px) minmax(0, 1fr);
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
-    transition:
-      translate 180ms ease,
-      border-color 180ms ease;
+    transition: border-color 180ms ease;
   }
 
   .project-card:has(.project-languages) {
@@ -97,7 +95,6 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
   .project-card:hover,
   .project-card:focus-within {
-    translate: 0 -0.15rem;
     border-color: color-mix(in srgb, var(--accent-primary) 70%, var(--foreground2));
   }
 
@@ -172,16 +169,6 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     word-break: normal;
   }
 
-  /* A full-size tap target that takes no room in the card. */
-  @media (pointer: coarse) {
-    .project-title a {
-      --spare: calc((var(--control-height) - 1lh) / 2);
-      display: inline-block;
-      margin-block: calc(-1 * var(--spare));
-      padding-block: var(--spare);
-    }
-  }
-
   .project-meta {
     max-width: none;
     text-wrap: balance;
@@ -200,7 +187,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
   .project-description {
     display: -webkit-box;
     max-width: 72ch;
-    margin: 0.15rem 0 0;
+    margin: 0;
     overflow: hidden;
     color: var(--foreground1);
     font-size: 0.8rem;
