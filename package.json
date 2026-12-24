@@ -18,12 +18,12 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.0",
-    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/3005ef52c2c50492df268525e1537a848ad4bf29",
+    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/ef9fb34c95b8db52858c9a8424471a61dd6c37f2",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@brainage04/web-ui-checks": "https://codeload.github.com/brainage04/WebUiChecks/tar.gz/e765cb8a6687fdf4b9bd0cf94d40df2020785b08",
+    "@brainage04/web-ui-checks": "https://codeload.github.com/brainage04/WebUiChecks/tar.gz/b132f26f79c679b6fff17e67672a801717ba14d1",
     "@playwright/test": "1.66.1",
     "astro": "7.5.2",
     "eslint": "10.17.0",

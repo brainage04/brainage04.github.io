@@ -7,7 +7,7 @@ on:
 
 jobs:
   validate:
-    uses: brainage04/AstroShell/.github/workflows/site-validate.yml@3005ef52c2c50492df268525e1537a848ad4bf29
+    uses: brainage04/AstroShell/.github/workflows/site-validate.yml@ef9fb34c95b8db52858c9a8424471a61dd6c37f2
     permissions:
       contents: read
 
