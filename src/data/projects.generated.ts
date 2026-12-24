@@ -250,23 +250,23 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.1,
-      },
-      {
-        name: 'Astro',
-        percentage: 24.7,
+        percentage: 50.8,
       },
       {
         name: 'JavaScript',
-        percentage: 23.4,
+        percentage: 23.9,
+      },
+      {
+        name: 'Astro',
+        percentage: 22.7,
       },
       {
         name: 'Shell',
-        percentage: 1.5,
+        percentage: 2.2,
       },
       {
         name: 'CSS',
-        percentage: 0.4,
+        percentage: 0.3,
       },
     ],
     category: 'websites',
