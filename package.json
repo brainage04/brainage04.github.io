@@ -16,13 +16,13 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.5.0",
+    "@astrojs/markdown-satteri": "0.5.1",
     "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/2b65bfa5570defcf98779d76082e586202652e7d",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
