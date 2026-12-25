@@ -25,10 +25,6 @@ export const projectSides: Record<string, ReviewedSide> = {
   },
   AsyncProfileLookups: { side: 'server', source: 'README: "a server-side Fabric and NeoForge mod"' },
   BrainageCombatCompanion: { side: 'client', source: 'README (private repo): "Install on the client"' },
-  BrainageReconnect: {
-    side: 'server',
-    source: 'README: "Install BrainageReconnect and LimboAPI in the Velocity proxy\'s `plugins/` directory"',
-  },
   BuildTools: { side: 'client', source: 'README: "a client-side Fabric and NeoForge mod"' },
   ContainerExport: { side: 'client', source: 'README: "a client-only Fabric and NeoForge mod"' },
   DebugHudBackport: { side: 'client', source: 'README (private repo): "A client-only Fabric mod"' },
@@ -58,6 +54,10 @@ export const projectSides: Record<string, ReviewedSide> = {
   ProceduralDungeon: {
     side: 'server',
     source: 'README (private repo): "server-side only … players can join with an unmodded vanilla client"',
+  },
+  RestartLounge: {
+    side: 'server',
+    source: 'README: "a server-side Velocity plugin"',
   },
   RoboBuddy: {
     side: 'both',

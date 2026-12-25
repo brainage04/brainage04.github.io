@@ -138,15 +138,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 80.2,
+        percentage: 80.4,
       },
       {
         name: 'Python',
-        percentage: 14.3,
+        percentage: 14.1,
       },
       {
         name: 'Shell',
-        percentage: 5.6,
+        percentage: 5.5,
       },
     ],
     category: 'small-minecraft-mods',
@@ -163,15 +163,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 52.3,
+        percentage: 52.2,
       },
       {
         name: 'Astro',
-        percentage: 20.6,
+        percentage: 20.7,
       },
       {
         name: 'JavaScript',
-        percentage: 20.4,
+        percentage: 20.5,
       },
       {
         name: 'CSS',
@@ -243,19 +243,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 53.7,
+        percentage: 57.9,
       },
       {
         name: 'TypeScript',
-        percentage: 39.6,
+        percentage: 36,
       },
       {
         name: 'CSS',
-        percentage: 4.1,
+        percentage: 3.7,
       },
       {
         name: 'HTML',
-        percentage: 2.6,
+        percentage: 2.3,
       },
     ],
     category: 'browser-extensions',
@@ -324,30 +324,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: '3.1.0',
-  },
-  {
-    id: 1506797511,
-    name: 'BrainageReconnect',
-    url: 'https://github.com/brainage04/BrainageReconnect',
-    description: 'Holds players on the proxy while the game server restarts and shows how long it will take',
-    languages: [
-      {
-        name: 'Python',
-        percentage: 50.3,
-      },
-      {
-        name: 'Java',
-        percentage: 48.5,
-      },
-      {
-        name: 'Shell',
-        percentage: 1.2,
-      },
-    ],
-    category: 'small-minecraft-mods',
-    loaders: ['Velocity'],
-    release: null,
+    release: '3.2.0',
   },
   {
     id: 1308772424,
@@ -469,11 +446,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'mcfunction',
-        percentage: 72.6,
+        percentage: 72.5,
       },
       {
         name: 'Shell',
-        percentage: 27.4,
+        percentage: 27.5,
       },
     ],
     category: 'minecraft-datapacks',
@@ -535,6 +512,31 @@ export const generatedProjects: Project[] = [
     side: 'both',
     versions: ['26.3'],
     release: null,
+  },
+  {
+    id: 1509974445,
+    name: 'FocusGuard',
+    url: 'https://github.com/brainage04/FocusGuard',
+    description: 'Chrome extension that blocks X, YouTube and Instagram during work hours',
+    languages: [
+      {
+        name: 'JavaScript',
+        percentage: 92.8,
+      },
+      {
+        name: 'Python',
+        percentage: 5.7,
+      },
+      {
+        name: 'HTML',
+        percentage: 1,
+      },
+      {
+        name: 'CSS',
+        percentage: 0.6,
+      },
+    ],
+    category: 'browser-extensions',
   },
   {
     id: 1230781331,
@@ -675,11 +677,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 70.5,
+        percentage: 70.9,
       },
       {
         name: 'Python',
-        percentage: 29.4,
+        percentage: 29.1,
       },
       {
         name: 'Shell',
@@ -690,7 +692,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['26.3'],
-    release: '3.11.0',
+    release: '3.12.2',
   },
   {
     id: 1109647588,
@@ -733,6 +735,33 @@ export const generatedProjects: Project[] = [
     release: null,
   },
   {
+    id: 1506797511,
+    name: 'RestartLounge',
+    formerNames: ['BrainageReconnect'],
+    url: 'https://github.com/brainage04/RestartLounge',
+    description:
+      'Keeps players online while a server restarts, shows how long it will take and sends them back when it is up',
+    icon: 'https://raw.githubusercontent.com/brainage04/RestartLounge/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 53.6,
+      },
+      {
+        name: 'Python',
+        percentage: 45.5,
+      },
+      {
+        name: 'Shell',
+        percentage: 0.9,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Velocity'],
+    versions: ['26.3'],
+    release: null,
+  },
+  {
     id: 1307645547,
     name: 'RevengeVencordPluginTemplate',
     url: 'https://github.com/brainage04/RevengeVencordPluginTemplate',
@@ -740,11 +769,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 36.9,
+        percentage: 36.7,
       },
       {
         name: 'Astro',
-        percentage: 25.3,
+        percentage: 25.4,
       },
       {
         name: 'JavaScript',
@@ -838,6 +867,31 @@ export const generatedProjects: Project[] = [
     release: null,
   },
   {
+    id: 1509978129,
+    name: 'SkyportBot',
+    url: 'https://github.com/brainage04/SkyportBot',
+    description: 'Skyport Minigames Discord bot: feedback items, #feedback export, layout plans',
+    languages: [
+      {
+        name: 'Python',
+        percentage: 92.5,
+      },
+      {
+        name: 'TypeScript',
+        percentage: 6.6,
+      },
+      {
+        name: 'Nix',
+        percentage: 0.5,
+      },
+      {
+        name: 'Shell',
+        percentage: 0.4,
+      },
+    ],
+    category: 'discord-bots',
+  },
+  {
     id: 971752532,
     name: 'SmartTrades',
     url: 'https://github.com/brainage04/SmartTrades',
@@ -867,7 +921,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'Astro',
-        percentage: 7.3,
+        percentage: 7.4,
       },
       {
         name: 'JavaScript',
