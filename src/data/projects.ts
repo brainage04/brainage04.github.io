@@ -216,7 +216,7 @@ const projectSubgroupRules: Record<TopLevelCategoryId, readonly ProjectSubgroupR
   ],
   'discord-bots': [
     { id: 'discord-templates', label: 'Discord Templates', projectNames: ['RevengeVencordPluginTemplate'] },
-    { id: 'discord-bot-projects', label: 'Bots', projectNames: ['HiBackBot'] },
+    { id: 'discord-bot-projects', label: 'Bots', projectNames: ['HiBackBot', 'SkyportBot'] },
     { id: 'discord-plugins', label: 'Plugins' },
   ],
   websites: [
