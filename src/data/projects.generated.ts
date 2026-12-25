@@ -268,15 +268,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.8,
+        percentage: 51.2,
       },
       {
         name: 'JavaScript',
-        percentage: 23.9,
+        percentage: 23.8,
       },
       {
         name: 'Astro',
-        percentage: 22.7,
+        percentage: 22.6,
       },
       {
         name: 'Shell',
@@ -622,7 +622,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: null,
+    release: '1.0.0',
   },
   {
     id: 1308403305,
@@ -799,11 +799,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 96.6,
+        percentage: 96.8,
       },
       {
         name: 'Python',
-        percentage: 3.4,
+        percentage: 3.2,
       },
     ],
     category: 'small-minecraft-mods',
@@ -1025,7 +1025,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: null,
+    release: '1.0.0',
   },
   {
     id: 1286217661,
