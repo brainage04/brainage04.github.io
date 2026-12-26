@@ -138,11 +138,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 80.4,
+        percentage: 80.6,
       },
       {
         name: 'Python',
-        percentage: 14.1,
+        percentage: 14,
       },
       {
         name: 'Shell',
@@ -298,7 +298,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 100,
+        percentage: 99.8,
+      },
+      {
+        name: 'mcfunction',
+        percentage: 0.2,
       },
     ],
     category: 'medium-minecraft-mods',
@@ -324,7 +328,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: '3.2.0',
+    release: '3.3.0',
   },
   {
     id: 1308772424,
@@ -604,7 +608,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
-    release: '2.0.1',
+    release: '2.1.0',
   },
   {
     id: 1123622323,
@@ -677,11 +681,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 70.9,
+        percentage: 71.5,
       },
       {
         name: 'Python',
-        percentage: 29.1,
+        percentage: 28.4,
       },
       {
         name: 'Shell',
@@ -692,7 +696,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['26.3'],
-    release: '3.12.2',
+    release: '3.16.0',
   },
   {
     id: 1109647588,
@@ -745,11 +749,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 53.6,
+        percentage: 52.3,
       },
       {
         name: 'Python',
-        percentage: 45.5,
+        percentage: 46.8,
       },
       {
         name: 'Shell',
@@ -799,11 +803,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 96.8,
+        percentage: 97,
       },
       {
         name: 'Python',
-        percentage: 3.2,
+        percentage: 3,
       },
     ],
     category: 'small-minecraft-mods',
