@@ -1,4 +1,5 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { commissionExtras, commissionExtrasNote, commissionPortfolio, commissionRates } from '../data/commissions';
@@ -79,7 +80,9 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
               </p>
               {rate.time && <p class="rate-time">{rate.time}</p>}
             </div>
-            <p>{rate.examples}</p>
+            <p>
+              <LastWords text={rate.examples} />
+            </p>
           </article>
         ))}
       </div>

@@ -6,7 +6,7 @@ slug: '2024/10/23/my-first-blog.html'
 
 I'll use this to talk about anything software related that's too long for Twitter to handle.
 
-I'm almost done with university for the year now - I have 1 assignment due this week, 2 due next week, and 1 exam the week after that. Then I'm all done!
+I'm almost done with university for the year now - I have 1 assignment due this week, 2 due next week, and 1 exam the week after that. Then I'm all&nbsp;done!
 
 Once I'm finished with university for the year, I have a list of things I want to do:
 

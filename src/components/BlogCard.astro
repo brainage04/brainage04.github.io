@@ -14,7 +14,9 @@ const date = formatBlogDate(post.data.pubDate);
 
 <article class="blog-card">
   <h2>
-    <a href={withBase(`/blog/${post.data.slug}`)}>{post.data.title}</a>
+    <a class="tap-link" href={withBase(`/blog/${post.data.slug}`)}>
+      {post.data.title}
+    </a>
   </h2>
   <p class="post-meta">
     <time datetime={post.data.pubDate.toISOString()}>{date}</time> &middot; {readingMinutes(post.body)} min read
@@ -26,8 +28,9 @@ const date = formatBlogDate(post.data.pubDate);
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    --card-padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    gap: var(--card-padding);
+    padding: var(--card-padding);
     border-block-start: 1px solid var(--border-subtle);
     background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 4%, transparent), transparent 55%);
     transition:

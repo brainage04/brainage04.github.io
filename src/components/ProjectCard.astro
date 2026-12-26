@@ -1,4 +1,5 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import { Image } from 'astro:assets';
 import { projectCategories, type Project, type ProjectType } from '../data/projects';
 import { headingLevels, type HeadingLevel } from '../lib/headingLevels';
@@ -7,7 +8,6 @@ import { projectMeta, titleSegments } from '../lib/projectMeta';
 
 const ICON_DENSITY_1X = 1;
 const ICON_DENSITY_2X = 2;
-const FIRST_SEGMENT = 0;
 
 export interface Props {
   /** Portfolio items carry their type; other projects take it from their category. */
@@ -26,7 +26,7 @@ const Heading = `h${headingLevel}` as const;
 const category = projectCategories[project.category];
 /** Lines break between the parts, never inside `client-side` or before a pipe. */
 const meta = projectMeta(project).replaceAll(' |', '\u00a0|').replaceAll('-', '\u2011');
-const segments = titleSegments(project.name);
+const [title = '', ...humps] = titleSegments(project.name);
 const languages = showLanguages
   ? project.languages.map(({ name, percentage }) => `${name} ${percentage}%`).join(' · ')
   : '';
@@ -50,14 +50,20 @@ function iconImage(resolved: NonNullable<typeof icon>) {
   <div class="project-content">
     <Heading class="project-title">
       {project.url ? (
-        <a href={project.url}>
-          {segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))}
+        <a class="tap-link" href={project.url}>
+          {humps.length ? [title, ...humps.map((hump) => [<wbr />, hump])] : <LastWords text={title} />}
         </a>
+      ) : humps.length ? (
+        [title, ...humps.map((hump) => [<wbr />, hump])]
       ) : (
-        segments.map((segment, index) => (index > FIRST_SEGMENT ? [<wbr />, segment] : segment))
+        <LastWords text={title} />
       )}
     </Heading>
-    {meta && <p class="project-meta">{meta}</p>}
+    {meta && (
+      <p class="project-meta">
+        <LastWords text={meta} />
+      </p>
+    )}
     {project.description && <p class="project-description">{project.description.replace(/ (?=\S+$)/, '\u00a0')}</p>}
     {languages && (
       <p class="project-languages">
@@ -86,9 +92,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
     grid-template-columns: calc(var(--icon-size) + 1px) minmax(0, 1fr);
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
-    transition:
-      translate 180ms ease,
-      border-color 180ms ease;
+    transition: border-color 180ms ease;
   }
 
   .project-card:has(.project-languages) {
@@ -97,7 +101,6 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
   .project-card:hover,
   .project-card:focus-within {
-    translate: 0 -0.15rem;
     border-color: color-mix(in srgb, var(--accent-primary) 70%, var(--foreground2));
   }
 
@@ -174,6 +177,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
   .project-meta {
     max-width: none;
+    text-wrap: balance;
     margin: 0;
     color: var(--foreground2);
     font: 700 0.68rem/1.4 var(--font-mono);
@@ -189,7 +193,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
   .project-description {
     display: -webkit-box;
     max-width: 72ch;
-    margin: 0.15rem 0 0;
+    margin: 0;
     overflow: hidden;
     color: var(--foreground1);
     font-size: 0.8rem;
@@ -238,6 +242,7 @@ function iconImage(resolved: NonNullable<typeof icon>) {
 
     .project-content {
       container-type: inline-size;
+      justify-content: start;
       padding: var(--card-padding);
     }
 

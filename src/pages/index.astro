@@ -17,7 +17,7 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
     <ProfileCard name="Thomas / brainage04" avatar="/pfp.webp" socials={socials}>
       <p class="lead">
         I make Minecraft mods/datapacks, Discord bots/plugins, websites, browser extensions and various other stuff.
-        Based in Brisbane, Queensland, Australia.
+        Based in Brisbane, Queensland,&nbsp;Australia.
       </p>
       <dl class="credentials">
         <div>
@@ -38,8 +38,9 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
       <div class="capability-list">
         {projectGroups.map((group) => (
           <article>
-            <h3>{group.label}</h3>
-            <span class="category-count">{pluralize(group.projects.length, 'project')}</span>
+            <h3>
+              {group.label} <small>{pluralize(group.projects.length, 'project')}</small>
+            </h3>
             <p>{group.description}</p>
           </article>
         ))}
@@ -81,7 +82,8 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
   }
 
   .capability-list article {
-    padding: clamp(1rem, 2.5vw, 1.5rem);
+    --card-padding: clamp(1rem, 2.5vw, 1.5rem);
+    padding: var(--card-padding);
     background: var(--surface);
     grid-column: span 2;
   }
@@ -91,19 +93,22 @@ const featuredProjects = featuredPortfolio(commissionPortfolio(projects));
   }
 
   .capability-list h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
     margin: 0;
     font-size: 1rem;
   }
 
-  .category-count {
-    display: block;
-    margin-block-start: 0.35rem;
+  .capability-list small {
     color: var(--accent-primary);
     font: 700 0.75rem/1.2 var(--font-mono);
   }
 
   .capability-list p {
-    margin-block: 0.6rem 0;
+    margin-block: var(--card-padding) 0;
     color: var(--foreground1);
     font-size: 0.88rem;
   }

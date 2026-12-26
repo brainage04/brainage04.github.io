@@ -13,15 +13,18 @@
     "test": "vitest run",
     "check:routes": "node scripts/check-routes.mjs",
     "update-projects": "node scripts/update-projects.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:ui": "astro build && playwright test"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",
-    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/2b65bfa5570defcf98779d76082e586202652e7d",
+    "@brainage04/astro-shell": "https://codeload.github.com/brainage04/AstroShell/tar.gz/41ad4326e3b93316864c991cf2ea34f00571fd44",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@brainage04/web-ui-checks": "https://codeload.github.com/brainage04/WebUiChecks/tar.gz/99aa4da499abcdef6da3aa387664376c7b01db93",
+    "@playwright/test": "1.66.1",
     "astro": "7.5.3",
     "eslint": "10.17.0",
     "prettier": "3.10.3",

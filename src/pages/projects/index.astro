@@ -1,4 +1,5 @@
 ---
+import LastWords from '@brainage04/astro-shell/components/LastWords.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { groupProjects, projects } from '../../data/projects';
 import SiteLayout from '@brainage04/astro-shell/components/SiteLayout.astro';
@@ -22,7 +23,9 @@ const projectGroups = groupProjects(projects);
               {group.subgroups.map((subgroup) => (
                 <section class="project-subgroup" aria-labelledby={`${subgroup.id}-title`}>
                   <div class="subcategory-heading">
-                    <h2 id={`${subgroup.id}-title`}>{subgroup.label}</h2>
+                    <h2 id={`${subgroup.id}-title`}>
+                      <LastWords text={subgroup.label} />
+                    </h2>
                     <small>{pluralize(subgroup.projects.length, 'project')}</small>
                   </div>
                   <ProjectList projects={subgroup.projects} />

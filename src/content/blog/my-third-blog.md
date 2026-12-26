@@ -12,7 +12,7 @@ A lot has happened since my last blog (which was about 8 months ago now):
 
 On one hand, I'm glad that university is over, but I'm also not really enjoying the job search. Feels like there's not that much out there for me. I know it will get better around late Jan/early Feb but I wouldn't be surprised if I don't find a job for 6-12 months. I don't know what to do.
 
-I have another list of things I want to do, but this one is REALLY long - I have quite a backlog. As you can see most of them are to do with Minecraft mods:
+I have another list of things I want to do, but this one is REALLY long - I have quite a backlog. As you can see most of them are to do with Minecraft&nbsp;mods:
 
 1. finish ProceduralDungeon
 2. finish FortniteInMinecraft
