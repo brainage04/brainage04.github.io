@@ -1,4 +1,3 @@
-import asyncProfileLookupsIcon from '../assets/projects/asyncprofilelookups.png';
 import skyportMinigamesIcon from '../assets/projects/skyportminigames.png';
 import debugHudBackportIcon from '../assets/projects/debughudbackport.png';
 import fortniteInMinecraftIcon from '../assets/projects/fortniteinminecraft.png';
@@ -84,16 +83,6 @@ export const closedSourceProjects: Project[] = [
     category: 'medium-minecraft-mods',
     loaders: ['Fabric'],
     versions: ['1.16.1'],
-    release: null,
-  },
-  {
-    name: 'AsyncProfileLookups',
-    description: 'Resolves uncached player names for /op, /deop, /ban, /pardon and /whitelist off the server thread',
-    icon: asyncProfileLookupsIcon,
-    languages: [],
-    category: 'small-minecraft-mods',
-    loaders: ['Fabric', 'NeoForge'],
-    versions: ['26.3'],
     release: null,
   },
   {

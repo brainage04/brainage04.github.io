@@ -112,6 +112,24 @@ export const generatedProjects: Project[] = [
     category: 'websites',
   },
   {
+    id: 1509839648,
+    name: 'AsyncProfileLookups',
+    url: 'https://github.com/brainage04/AsyncProfileLookups',
+    description: 'Resolves uncached player names for /op, /deop, /ban, /pardon and /whitelist off the server thread',
+    icon: 'https://raw.githubusercontent.com/brainage04/AsyncProfileLookups/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 100,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Fabric', 'NeoForge'],
+    side: 'both',
+    versions: ['26.3'],
+    release: null,
+  },
+  {
     id: 1449331059,
     name: 'AutoSleep',
     url: 'https://github.com/brainage04/AutoSleep',
@@ -120,15 +138,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 80.2,
+        percentage: 80.6,
       },
       {
         name: 'Python',
-        percentage: 14.3,
+        percentage: 14,
       },
       {
         name: 'Shell',
-        percentage: 5.6,
+        percentage: 5.5,
       },
     ],
     category: 'small-minecraft-mods',
@@ -145,15 +163,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 52.3,
+        percentage: 52.2,
       },
       {
         name: 'Astro',
-        percentage: 20.6,
+        percentage: 20.7,
       },
       {
         name: 'JavaScript',
-        percentage: 20.4,
+        percentage: 20.5,
       },
       {
         name: 'CSS',
@@ -225,19 +243,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 53.7,
+        percentage: 57.9,
       },
       {
         name: 'TypeScript',
-        percentage: 39.6,
+        percentage: 36,
       },
       {
         name: 'CSS',
-        percentage: 4.1,
+        percentage: 3.7,
       },
       {
         name: 'HTML',
-        percentage: 2.6,
+        percentage: 2.3,
       },
     ],
     category: 'browser-extensions',
@@ -250,15 +268,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 50.8,
+        percentage: 51.2,
       },
       {
         name: 'JavaScript',
-        percentage: 23.9,
+        percentage: 23.8,
       },
       {
         name: 'Astro',
-        percentage: 22.7,
+        percentage: 22.6,
       },
       {
         name: 'Shell',
@@ -280,7 +298,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 100,
+        percentage: 99.8,
+      },
+      {
+        name: 'mcfunction',
+        percentage: 0.2,
       },
     ],
     category: 'medium-minecraft-mods',
@@ -306,30 +328,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: '3.1.0',
-  },
-  {
-    id: 1506797511,
-    name: 'BrainageReconnect',
-    url: 'https://github.com/brainage04/BrainageReconnect',
-    description: 'Holds players on the proxy while the game server restarts and shows how long it will take',
-    languages: [
-      {
-        name: 'Python',
-        percentage: 50.3,
-      },
-      {
-        name: 'Java',
-        percentage: 48.5,
-      },
-      {
-        name: 'Shell',
-        percentage: 1.2,
-      },
-    ],
-    category: 'small-minecraft-mods',
-    loaders: ['Velocity'],
-    release: null,
+    release: '3.3.0',
   },
   {
     id: 1308772424,
@@ -451,11 +450,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'mcfunction',
-        percentage: 72.6,
+        percentage: 72.5,
       },
       {
         name: 'Shell',
-        percentage: 27.4,
+        percentage: 27.5,
       },
     ],
     category: 'minecraft-datapacks',
@@ -517,6 +516,31 @@ export const generatedProjects: Project[] = [
     side: 'both',
     versions: ['26.3'],
     release: null,
+  },
+  {
+    id: 1509974445,
+    name: 'FocusGuard',
+    url: 'https://github.com/brainage04/FocusGuard',
+    description: 'Chrome extension that blocks X, YouTube and Instagram during work hours',
+    languages: [
+      {
+        name: 'JavaScript',
+        percentage: 92.8,
+      },
+      {
+        name: 'Python',
+        percentage: 5.7,
+      },
+      {
+        name: 'HTML',
+        percentage: 1,
+      },
+      {
+        name: 'CSS',
+        percentage: 0.6,
+      },
+    ],
+    category: 'browser-extensions',
   },
   {
     id: 1230781331,
@@ -584,7 +608,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'client',
     versions: ['26.3'],
-    release: '2.0.1',
+    release: '2.1.0',
   },
   {
     id: 1123622323,
@@ -602,7 +626,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: null,
+    release: '1.0.0',
   },
   {
     id: 1308403305,
@@ -657,11 +681,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 70.5,
+        percentage: 71.5,
       },
       {
         name: 'Python',
-        percentage: 29.4,
+        percentage: 28.4,
       },
       {
         name: 'Shell',
@@ -672,7 +696,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['26.3'],
-    release: '3.11.0',
+    release: '3.16.0',
   },
   {
     id: 1109647588,
@@ -715,6 +739,33 @@ export const generatedProjects: Project[] = [
     release: null,
   },
   {
+    id: 1506797511,
+    name: 'RestartLounge',
+    formerNames: ['BrainageReconnect'],
+    url: 'https://github.com/brainage04/RestartLounge',
+    description:
+      'Keeps players online while a server restarts, shows how long it will take and sends them back when it is up',
+    icon: 'https://raw.githubusercontent.com/brainage04/RestartLounge/main/docs/icon/icon.png',
+    languages: [
+      {
+        name: 'Java',
+        percentage: 52.3,
+      },
+      {
+        name: 'Python',
+        percentage: 46.8,
+      },
+      {
+        name: 'Shell',
+        percentage: 0.9,
+      },
+    ],
+    category: 'small-minecraft-mods',
+    loaders: ['Velocity'],
+    versions: ['26.3'],
+    release: null,
+  },
+  {
     id: 1307645547,
     name: 'RevengeVencordPluginTemplate',
     url: 'https://github.com/brainage04/RevengeVencordPluginTemplate',
@@ -722,11 +773,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 36.9,
+        percentage: 36.7,
       },
       {
         name: 'Astro',
-        percentage: 25.3,
+        percentage: 25.4,
       },
       {
         name: 'JavaScript',
@@ -752,11 +803,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 96.6,
+        percentage: 97,
       },
       {
         name: 'Python',
-        percentage: 3.4,
+        percentage: 3,
       },
     ],
     category: 'small-minecraft-mods',
@@ -820,6 +871,31 @@ export const generatedProjects: Project[] = [
     release: null,
   },
   {
+    id: 1509978129,
+    name: 'SkyportBot',
+    url: 'https://github.com/brainage04/SkyportBot',
+    description: 'Skyport Minigames Discord bot: feedback items, #feedback export, layout plans',
+    languages: [
+      {
+        name: 'Python',
+        percentage: 92.5,
+      },
+      {
+        name: 'TypeScript',
+        percentage: 6.6,
+      },
+      {
+        name: 'Nix',
+        percentage: 0.5,
+      },
+      {
+        name: 'Shell',
+        percentage: 0.4,
+      },
+    ],
+    category: 'discord-bots',
+  },
+  {
     id: 971752532,
     name: 'SmartTrades',
     url: 'https://github.com/brainage04/SmartTrades',
@@ -849,7 +925,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'Astro',
-        percentage: 7.3,
+        percentage: 7.4,
       },
       {
         name: 'JavaScript',
@@ -953,7 +1029,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: null,
+    release: '1.0.0',
   },
   {
     id: 1286217661,
