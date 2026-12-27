@@ -90,23 +90,23 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 37.7,
+        percentage: 37.3,
       },
       {
         name: 'Astro',
-        percentage: 25.6,
+        percentage: 25.8,
       },
       {
         name: 'JavaScript',
-        percentage: 19.7,
+        percentage: 19.4,
       },
       {
         name: 'CSS',
-        percentage: 10.6,
+        percentage: 11.1,
       },
       {
         name: 'Shell',
-        percentage: 6.5,
+        percentage: 6.4,
       },
     ],
     category: 'websites',
@@ -188,15 +188,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 83.8,
+        percentage: 84.6,
       },
       {
         name: 'TypeScript',
-        percentage: 13.3,
+        percentage: 12.6,
       },
       {
         name: 'HTML',
-        percentage: 2.5,
+        percentage: 2.4,
       },
       {
         name: 'CSS',
@@ -214,15 +214,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 82.7,
+        percentage: 82.8,
       },
       {
         name: 'Astro',
-        percentage: 9.3,
+        percentage: 9.4,
       },
       {
         name: 'CSS',
-        percentage: 5.9,
+        percentage: 5.8,
       },
       {
         name: 'Shell',
@@ -243,19 +243,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 57.9,
+        percentage: 60.5,
       },
       {
         name: 'TypeScript',
-        percentage: 36,
+        percentage: 33.8,
       },
       {
         name: 'CSS',
-        percentage: 3.7,
+        percentage: 3.5,
       },
       {
         name: 'HTML',
-        percentage: 2.3,
+        percentage: 2.2,
       },
     ],
     category: 'browser-extensions',
@@ -268,15 +268,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 51.2,
+        percentage: 51,
       },
       {
         name: 'JavaScript',
-        percentage: 23.8,
+        percentage: 23.7,
       },
       {
         name: 'Astro',
-        percentage: 22.6,
+        percentage: 22.8,
       },
       {
         name: 'Shell',
@@ -425,19 +425,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'JavaScript',
-        percentage: 59.8,
+        percentage: 69.1,
       },
       {
         name: 'HTML',
-        percentage: 17.1,
+        percentage: 13.1,
       },
       {
         name: 'Shell',
-        percentage: 12.7,
+        percentage: 9.7,
       },
       {
         name: 'CSS',
-        percentage: 10.4,
+        percentage: 8,
       },
     ],
     category: 'browser-extensions',
@@ -554,7 +554,7 @@ export const generatedProjects: Project[] = [
       },
       {
         name: 'Python',
-        percentage: 10.9,
+        percentage: 10.8,
       },
       {
         name: 'Astro',
@@ -681,11 +681,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 71.5,
+        percentage: 71.1,
       },
       {
         name: 'Python',
-        percentage: 28.4,
+        percentage: 28.9,
       },
       {
         name: 'Shell',
@@ -696,7 +696,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric'],
     side: 'client',
     versions: ['26.3'],
-    release: '3.16.0',
+    release: '3.16.1',
   },
   {
     id: 1109647588,
@@ -1039,19 +1039,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Astro',
-        percentage: 54.3,
+        percentage: 51.9,
       },
       {
         name: 'Shell',
-        percentage: 26.7,
+        percentage: 25.5,
       },
       {
         name: 'TypeScript',
-        percentage: 13.5,
+        percentage: 17.3,
       },
       {
         name: 'JavaScript',
-        percentage: 4.9,
+        percentage: 4.7,
       },
       {
         name: 'CSS',
@@ -1069,19 +1069,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 68.7,
+        percentage: 65.3,
       },
       {
         name: 'JavaScript',
-        percentage: 25.6,
+        percentage: 29.2,
       },
       {
         name: 'HTML',
-        percentage: 3.3,
+        percentage: 3.1,
       },
       {
         name: 'CSS',
-        percentage: 2.5,
+        percentage: 2.3,
       },
     ],
     category: 'browser-extensions',
