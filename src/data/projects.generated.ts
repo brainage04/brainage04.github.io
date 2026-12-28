@@ -264,7 +264,8 @@ export const generatedProjects: Project[] = [
     id: 858852465,
     name: 'brainage04.github.io',
     url: 'https://github.com/brainage04/brainage04.github.io',
-    description: 'My GitHub Pages website.',
+    description:
+      'Personal Astro site for brainage04: projects, skills, social links, and blog posts, presented with AstroShell and WebTUI.',
     languages: [
       {
         name: 'TypeScript',
@@ -521,7 +522,8 @@ export const generatedProjects: Project[] = [
     id: 1509974445,
     name: 'FocusGuard',
     url: 'https://github.com/brainage04/FocusGuard',
-    description: 'Chrome extension that blocks X, YouTube and Instagram during work hours',
+    description:
+      'Blocks X, YouTube (except allowed channels), Instagram and Threads during work hours, following the FocusBlock daemon.',
     languages: [
       {
         name: 'JavaScript',
@@ -681,11 +683,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 71.1,
+        percentage: 71.5,
       },
       {
         name: 'Python',
-        percentage: 28.9,
+        percentage: 28.5,
       },
       {
         name: 'Shell',
@@ -1039,19 +1041,19 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Astro',
-        percentage: 51.9,
+        percentage: 51.1,
       },
       {
         name: 'Shell',
-        percentage: 25.5,
+        percentage: 25.1,
       },
       {
         name: 'TypeScript',
-        percentage: 17.3,
+        percentage: 18.7,
       },
       {
         name: 'JavaScript',
-        percentage: 4.7,
+        percentage: 4.6,
       },
       {
         name: 'CSS',
