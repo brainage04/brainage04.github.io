@@ -269,11 +269,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'TypeScript',
-        percentage: 51,
+        percentage: 51.1,
       },
       {
         name: 'JavaScript',
-        percentage: 23.7,
+        percentage: 23.6,
       },
       {
         name: 'Astro',
