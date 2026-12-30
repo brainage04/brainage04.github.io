@@ -51,11 +51,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 99.6,
+        percentage: 99.7,
       },
       {
         name: 'JavaScript',
-        percentage: 0.4,
+        percentage: 0.3,
       },
     ],
     category: 'small-minecraft-mods',
@@ -138,15 +138,15 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 80.6,
+        percentage: 80.4,
       },
       {
         name: 'Python',
-        percentage: 14,
+        percentage: 14.3,
       },
       {
         name: 'Shell',
-        percentage: 5.5,
+        percentage: 5.3,
       },
     ],
     category: 'small-minecraft-mods',
@@ -683,11 +683,11 @@ export const generatedProjects: Project[] = [
     languages: [
       {
         name: 'Java',
-        percentage: 71.5,
+        percentage: 71.7,
       },
       {
         name: 'Python',
-        percentage: 28.5,
+        percentage: 28.3,
       },
       {
         name: 'Shell',
