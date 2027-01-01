@@ -25,7 +25,7 @@
     "@astrojs/check": "0.9.12",
     "@brainage04/web-ui-checks": "https://codeload.github.com/brainage04/WebUiChecks/tar.gz/99aa4da499abcdef6da3aa387664376c7b01db93",
     "@playwright/test": "1.66.1",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
