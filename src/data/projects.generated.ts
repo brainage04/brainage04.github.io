@@ -329,7 +329,7 @@ export const generatedProjects: Project[] = [
     loaders: ['Fabric', 'NeoForge'],
     side: 'both',
     versions: ['26.3'],
-    release: '3.3.0',
+    release: '3.4.0',
   },
   {
     id: 1308772424,
