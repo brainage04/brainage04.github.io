@@ -107,6 +107,31 @@ export function conversionNote(currency: CurrencyCode, isoDate: string, usdNote:
   return `${currency} prices are approximate, converted from USD at the European Central Bank rate for ${formatRateDate(isoDate)}. ${usdNote}`;
 }
 
+/**
+ * Shares one rates request while it is in flight and keeps a loaded response, but forgets a failed request so the
+ * next selection retries instead of reusing the rejection. Even a failure that became stale (the visitor changed
+ * currency before it settled) must not poison later choices.
+ */
+export function createRatesLoader(load: () => Promise<ExchangeRates>) {
+  let pending: Promise<ExchangeRates> | undefined;
+  const loader = () => {
+    if (!pending) {
+      pending = Promise.resolve()
+        .then(load)
+        .catch((error: unknown) => {
+          pending = undefined;
+          throw error;
+        });
+    }
+    return pending;
+  };
+  return Object.assign(loader, {
+    clear: () => {
+      pending = undefined;
+    },
+  });
+}
+
 export type CurrencyOutcome =
   | { kind: 'base' }
   | { kind: 'converted'; currency: CurrencyCode; rate: number; date: string }

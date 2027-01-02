@@ -130,6 +130,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
   import {
     baseCurrency,
     conversionNote,
+    createRatesLoader,
     formatPrice,
     isCurrencyCode,
     parseRates,
@@ -137,7 +138,6 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
     resolveCurrency,
     UNCONVERTED_RATE,
     type CurrencyCode,
-    type ExchangeRates,
     type PriceKind,
   } from '../lib/currency';
 
@@ -149,7 +149,11 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
   const picker = document.querySelector<HTMLSelectElement>('select#rate-currency');
   const note = document.querySelector<HTMLElement>('#rate-note');
   const prices = document.querySelectorAll<HTMLElement>('[data-usd]');
-  let ratesRequest: Promise<ExchangeRates> | undefined;
+  const loadRates = createRatesLoader(async () => {
+    const response = await fetch(ratesUrl);
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    return parseRates(await response.json());
+  });
 
   function render(currency: CurrencyCode, rate = UNCONVERTED_RATE) {
     for (const price of prices) {
@@ -161,15 +165,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
     if (!picker || !note) return;
     const usdNote = note.dataset.usdNote ?? '';
 
-    const outcome = await resolveCurrency(
-      currency,
-      () =>
-        (ratesRequest ??= fetch(ratesUrl).then(async (response) => {
-          if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-          return parseRates(await response.json());
-        })),
-      (requested) => picker.value === requested,
-    );
+    const outcome = await resolveCurrency(currency, loadRates, (requested) => picker.value === requested);
 
     if (outcome.kind === 'stale') return;
     if (outcome.kind === 'converted') {
@@ -179,7 +175,7 @@ const longestNote = conversionNote('NZD', '2026-09-28', usdNote);
     }
     if (outcome.kind === 'failed') {
       console.warn('Could not load exchange rates:', outcome.error);
-      ratesRequest = undefined;
+      loadRates.clear();
       picker.value = baseCurrency;
     }
     render(baseCurrency);

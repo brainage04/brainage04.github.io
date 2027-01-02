@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   conversionNote,
+  createRatesLoader,
   formatPrice,
   formatRateDate,
   parseRates,
@@ -141,6 +142,47 @@ describe('resolveCurrency', () => {
 
     await expect(audOutcome).resolves.toEqual({ kind: 'stale' });
     await expect(cadOutcome).resolves.toEqual({ kind: 'converted', currency: 'CAD', rate: 1.37, date: '2026-10-13' });
+  });
+});
+
+describe('createRatesLoader', () => {
+  it('shares a load while it is in flight and keeps a loaded response until cleared', async () => {
+    let loads = 0;
+    const loader = createRatesLoader(() => {
+      loads++;
+      return Promise.resolve(cadOnly);
+    });
+
+    const [first, second] = await Promise.all([loader(), loader()]);
+    expect([first, second]).toEqual([cadOnly, cadOnly]);
+    await expect(loader()).resolves.toEqual(cadOnly);
+    expect(loads).toBe(1);
+
+    loader.clear();
+    await expect(loader()).resolves.toEqual(cadOnly);
+    expect(loads).toBe(2);
+  });
+
+  it('retries after a failed load so a stale failure cannot poison the next choice', async () => {
+    let loads = 0;
+    const loader = createRatesLoader(() => {
+      loads++;
+      return loads === 1 ? Promise.reject(new Error('offline')) : Promise.resolve(cadOnly);
+    });
+    let selected: CurrencyCode = 'AUD';
+    const isCurrent = (currency: CurrencyCode) => selected === currency;
+
+    const audOutcome = resolveCurrency('AUD', loader, isCurrent);
+    selected = 'USD';
+    await expect(audOutcome).resolves.toEqual({ kind: 'stale' });
+
+    await expect(resolveCurrency('CAD', loader, () => true)).resolves.toEqual({
+      kind: 'converted',
+      currency: 'CAD',
+      rate: 1.37,
+      date: '2026-10-13',
+    });
+    expect(loads).toBe(2);
   });
 });
 
